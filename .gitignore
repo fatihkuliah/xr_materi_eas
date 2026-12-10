@@ -1,0 +1,11 @@
+build/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+__pycache__/
+.claude/
+# data pribadi: nilai dan nama mahasiswa, hasil Kahoot dengan nama pemain
+/data/
+*.xlsx

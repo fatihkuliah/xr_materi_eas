@@ -1,0 +1,1485 @@
+[
+ {
+  "file": "GIGA-XR Quiz 4 W12 RKA Results.xlsx",
+  "title": "GIGA-XR Quiz 4: 3D Scanning, Photogrammetry & XR Mastery",
+  "played_on": "20 Nov 2026",
+  "players": "43 players",
+  "overall_correct": 0.7270115,
+  "questions": [
+   {
+    "num": 1,
+    "type": "Quiz",
+    "question": "A headset's cameras are covered for a moment. Which statement fits what the headset does?",
+    "options": [
+     "Position continues from the IMU; orientation freezes",
+     "Orientation continues from the IMU; position freezes",
+     "Both continue, because the IMU measures all six degrees of freedom",
+     "Both freeze, because the cameras supply all of the tracking"
+    ],
+    "correct": [
+     "Orientation continues from the IMU; position freezes"
+    ],
+    "pct_correct": "60.98%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 15,
+     "Correct": 25,
+     "Missing": 1
+    },
+    "counts": {
+     "Position continues from the IMU; orientation freezes": 9,
+     "Orientation continues from the IMU; position freezes": 25,
+     "Both continue, because the IMU measures all six degrees of freedom": 4,
+     "Both freeze, because the cameras supply all of the tracking": 2
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 2,
+    "type": "Quiz",
+    "question": "In camera tracking and reconstruction, what does RANSAC do with the matched features?",
+    "options": [
+     "Finds extra features inside blurred or dark photos",
+     "Snaps the drifting path closed when you return to the start",
+     "Paints a texture on the finished mesh after reconstruction",
+     "Keeps the matches that agree on one camera motion"
+    ],
+    "correct": [
+     "Keeps the matches that agree on one camera motion"
+    ],
+    "pct_correct": "51.16%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 20,
+     "Correct": 22,
+     "Missing": 1
+    },
+    "counts": {
+     "Finds extra features inside blurred or dark photos": 6,
+     "Snaps the drifting path closed when you return to the start": 2,
+     "Paints a texture on the finished mesh after reconstruction": 12,
+     "Keeps the matches that agree on one camera motion": 22
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 3,
+    "type": "Quiz",
+    "question": "You walk around a statue and end where you started. Which step removes the slowly growing drift?",
+    "options": [
+     "Recognising the start and closing the path",
+     "Raising the resolution of every photo",
+     "Dropping every blurred photo from the set",
+     "Running RANSAC once on the first two photos"
+    ],
+    "correct": [
+     "Recognising the start and closing the path"
+    ],
+    "pct_correct": "55.81%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 18,
+     "Correct": 24,
+     "Missing": 1
+    },
+    "counts": {
+     "Recognising the start and closing the path": 24,
+     "Raising the resolution of every photo": 2,
+     "Dropping every blurred photo from the set": 4,
+     "Running RANSAC once on the first two photos": 12
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 4,
+    "type": "Quiz",
+    "question": "A team stands still and turns on the spot to take 40 photos. Which capture rule does this mainly break?",
+    "options": [
+     "Stillness: the camera must not move at all",
+     "Texture: the surface needs more pattern",
+     "Parallax: you must move, not only turn",
+     "Light: the room must stay evenly lit"
+    ],
+    "correct": [
+     "Parallax: you must move, not only turn"
+    ],
+    "pct_correct": "78.57%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 33,
+     "Incorrect": 7,
+     "Missing": 2
+    },
+    "counts": {
+     "Stillness: the camera must not move at all": 4,
+     "Texture: the surface needs more pattern": 1,
+     "Parallax: you must move, not only turn": 33,
+     "Light: the room must stay evenly lit": 2
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 5,
+    "type": "Quiz",
+    "question": "Which subject would break both the headset tracker and your phone scan for the same reason?",
+    "options": [
+     "A patterned box on a desk with papers",
+     "A glossy white mug on a plain table",
+     "A brick wall in even daylight",
+     "A bookshelf with many different covers"
+    ],
+    "correct": [
+     "A glossy white mug on a plain table"
+    ],
+    "pct_correct": "76.19%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 8,
+     "Correct": 32,
+     "Missing": 2
+    },
+    "counts": {
+     "A patterned box on a desk with papers": 3,
+     "A glossy white mug on a plain table": 32,
+     "A brick wall in even daylight": 1,
+     "A bookshelf with many different covers": 4
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 6,
+    "type": "Quiz",
+    "question": "A scene must hold 90 Hz on a headset. About how long can the GPU take to draw each frame?",
+    "options": [
+     "8.3 ms",
+     "11.1 ms",
+     "13.9 ms",
+     "16.7 ms"
+    ],
+    "correct": [
+     "11.1 ms"
+    ],
+    "pct_correct": "60.98%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 15,
+     "Correct": 25,
+     "Missing": 1
+    },
+    "counts": {
+     "8.3 ms": 2,
+     "11.1 ms": 25,
+     "13.9 ms": 10,
+     "16.7 ms": 3
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 7,
+    "type": "Quiz",
+    "question": "A raw scan of 1.2M triangles goes into a Quest 2 scene. By Meta's Unity targets, what is the problem?",
+    "options": [
+     "Nothing: Quest 2 allows 1.3M to 1.8M triangles",
+     "Only draw calls matter on Quest 2, not triangles",
+     "The scan is too small to be worth reducing at all",
+     "It alone exceeds the scene's 750k to 1M range"
+    ],
+    "correct": [
+     "It alone exceeds the scene's 750k to 1M range"
+    ],
+    "pct_correct": "87.80%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 36,
+     "Incorrect": 5
+    },
+    "counts": {
+     "Nothing: Quest 2 allows 1.3M to 1.8M triangles": 3,
+     "Only draw calls matter on Quest 2, not triangles": 0,
+     "The scan is too small to be worth reducing at all": 2,
+     "It alone exceeds the scene's 750k to 1M range": 36
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 8,
+    "type": "Quiz",
+    "question": "Half of a team's photos are dark because the room lights went off midway. Which Capture Plan slot needs repair?",
+    "options": [
+     "SUBJECT",
+     "PATH",
+     "CONDITIONS",
+     "CHECK"
+    ],
+    "correct": [
+     "CONDITIONS"
+    ],
+    "pct_correct": "85.37%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 35,
+     "Incorrect": 6
+    },
+    "counts": {
+     "SUBJECT": 2,
+     "PATH": 3,
+     "CONDITIONS": 35,
+     "CHECK": 1
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 9,
+    "type": "Quiz",
+    "question": "What does a Gaussian splat store instead of a surface of triangles?",
+    "options": [
+     "A single image of the object from the front",
+     "Millions of soft coloured blobs",
+     "Only the list of camera poses and lens data",
+     "A signed distance to the nearest wall"
+    ],
+    "correct": [
+     "Millions of soft coloured blobs"
+    ],
+    "pct_correct": "78.05%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 8,
+     "Correct": 32,
+     "Missing": 1
+    },
+    "counts": {
+     "A single image of the object from the front": 1,
+     "Millions of soft coloured blobs": 32,
+     "Only the list of camera poses and lens data": 2,
+     "A signed distance to the nearest wall": 5
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 10,
+    "type": "Quiz",
+    "question": "Where can a mesh or a splat be trusted most?",
+    "options": [
+     "Everywhere inside the box around the object",
+     "Anywhere the texture looks sharp",
+     "On the side facing the first photo only",
+     "Only where photos looked from"
+    ],
+    "correct": [
+     "Only where photos looked from"
+    ],
+    "pct_correct": "40.48%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 25,
+     "Correct": 17
+    },
+    "counts": {
+     "Everywhere inside the box around the object": 7,
+     "Anywhere the texture looks sharp": 6,
+     "On the side facing the first photo only": 12,
+     "Only where photos looked from": 17
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 11,
+    "type": "Quiz",
+    "question": "A viewer flies behind a scanned object and finds a hole. What does Week 10 point to first?",
+    "options": [
+     "The camera never looked there: a PATH gap",
+     "The splat count was too low to draw it properly",
+     "The headset's refresh rate was too low for the view",
+     "The texture was compressed too much on export"
+    ],
+    "correct": [
+     "The camera never looked there: a PATH gap"
+    ],
+    "pct_correct": "85.71%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 36,
+     "Incorrect": 6
+    },
+    "counts": {
+     "The camera never looked there: a PATH gap": 36,
+     "The splat count was too low to draw it properly": 2,
+     "The headset's refresh rate was too low for the view": 3,
+     "The texture was compressed too much on export": 1
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 12,
+    "type": "Quiz",
+    "question": "Your log must state a splat count. Where does a splat PLY file give you that number?",
+    "options": [
+     "In the file name the tool chose",
+     "In the list of camera poses and lenses",
+     "In the header line element vertex",
+     "In the texture size of the first photo"
+    ],
+    "correct": [
+     "In the header line element vertex"
+    ],
+    "pct_correct": "72.09%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 12,
+     "Correct": 31
+    },
+    "counts": {
+     "In the file name the tool chose": 4,
+     "In the list of camera poses and lenses": 2,
+     "In the header line element vertex": 31,
+     "In the texture size of the first photo": 6
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 13,
+    "type": "Quiz",
+    "question": "Which subject is hardest for any scan made from photos?",
+    "options": [
+     "A woven wicker basket",
+     "A carved wooden box",
+     "A brick garden planter",
+     "A glass bottle"
+    ],
+    "correct": [
+     "A glass bottle"
+    ],
+    "pct_correct": "95.24%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 40,
+     "Incorrect": 2
+    },
+    "counts": {
+     "A woven wicker basket": 1,
+     "A carved wooden box": 0,
+     "A brick garden planter": 1,
+     "A glass bottle": 40
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 14,
+    "type": "Quiz",
+    "question": "A cleaned splat still shows a stranger's face in the background. What is the best step?",
+    "options": [
+     "Keep it: places outdoors are always public",
+     "Remove those splats and log the edit",
+     "Blur the face in the demo video only",
+     "Keep it and credit the stranger in the README"
+    ],
+    "correct": [
+     "Remove those splats and log the edit"
+    ],
+    "pct_correct": "73.81%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 31,
+     "Incorrect": 11
+    },
+    "counts": {
+     "Keep it: places outdoors are always public": 1,
+     "Remove those splats and log the edit": 31,
+     "Blur the face in the demo video only": 10,
+     "Keep it and credit the stranger in the README": 0
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 15,
+    "type": "Quiz",
+    "question": "Your app needs the scanned room to take part in collisions with an avatar. Which output fits better?",
+    "options": [
+     "A splat, because it has far more points",
+     "A NeRF, because it has learned the whole room",
+     "A mesh, because it has an explicit surface",
+     "Either one, because both store a real surface"
+    ],
+    "correct": [
+     "A mesh, because it has an explicit surface"
+    ],
+    "pct_correct": "72.50%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 29,
+     "Incorrect": 10,
+     "Missing": 1
+    },
+    "counts": {
+     "A splat, because it has far more points": 0,
+     "A NeRF, because it has learned the whole room": 6,
+     "A mesh, because it has an explicit surface": 29,
+     "Either one, because both store a real surface": 4
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 16,
+    "type": "Quiz",
+    "question": "Why did 3D Gaussian Splatting (Kerbl et al., 2023) matter for viewing scans?",
+    "options": [
+     "It renders radiance fields in real time",
+     "It removes the need for photos of the scene",
+     "It turns a scan into an exact CAD model",
+     "It guarantees correct sides nobody photographed"
+    ],
+    "correct": [
+     "It renders radiance fields in real time"
+    ],
+    "pct_correct": "56.10%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 17,
+     "Correct": 23,
+     "Missing": 1
+    },
+    "counts": {
+     "It renders radiance fields in real time": 23,
+     "It removes the need for photos of the scene": 5,
+     "It turns a scan into an exact CAD model": 4,
+     "It guarantees correct sides nobody photographed": 8
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 17,
+    "type": "Quiz",
+    "question": "The back of the batik box was never photographed. What do the scan and a generated model show there?",
+    "options": [
+     "Holes in both, because neither was shown that side at all",
+     "The real back, copied exactly, by both of them",
+     "Scan: an invented back. Generator: a hole",
+     "Scan: a hole. Generator: an invented, confident back"
+    ],
+    "correct": [
+     "Scan: a hole. Generator: an invented, confident back"
+    ],
+    "pct_correct": "81.40%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 35,
+     "Incorrect": 8
+    },
+    "counts": {
+     "Holes in both, because neither was shown that side at all": 3,
+     "The real back, copied exactly, by both of them": 2,
+     "Scan: an invented back. Generator: a hole": 3,
+     "Scan: a hole. Generator: an invented, confident back": 35
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 18,
+    "type": "Quiz",
+    "question": "A generated mesh looks wrong when your scene lights it from another side. What is the likely cause?",
+    "options": [
+     "Too few triangles in the mesh",
+     "Shadows painted into its texture",
+     "A missing licence line in the README",
+     "A refresh rate that is far too low"
+    ],
+    "correct": [
+     "Shadows painted into its texture"
+    ],
+    "pct_correct": "92.68%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 38,
+     "Incorrect": 3
+    },
+    "counts": {
+     "Too few triangles in the mesh": 1,
+     "Shadows painted into its texture": 38,
+     "A missing licence line in the README": 0,
+     "A refresh rate that is far too low": 2
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 19,
+    "type": "Quiz",
+    "question": "Which input is allowed for image to 3D in Group Assignment 3?",
+    "options": [
+     "Your own photo of the object",
+     "A screenshot of a character from a popular game",
+     "A photo of a famous person found online",
+     "A product box with its brand logo"
+    ],
+    "correct": [
+     "Your own photo of the object"
+    ],
+    "pct_correct": "97.56%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 40,
+     "Missing": 1
+    },
+    "counts": {
+     "Your own photo of the object": 40,
+     "A screenshot of a character from a popular game": 0,
+     "A photo of a famous person found online": 0,
+     "A product box with its brand logo": 0
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 20,
+    "type": "Quiz",
+    "question": "A free plan gives your output a CC BY 4.0 licence. What must your team do?",
+    "options": [
+     "Pay the tool a fee for each download",
+     "Delete the asset once the demo is over",
+     "Credit the tool in the app or README",
+     "Nothing: CC BY means it is public domain"
+    ],
+    "correct": [
+     "Credit the tool in the app or README"
+    ],
+    "pct_correct": "65.85%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 27,
+     "Incorrect": 14
+    },
+    "counts": {
+     "Pay the tool a fee for each download": 1,
+     "Delete the asset once the demo is over": 1,
+     "Credit the tool in the app or README": 27,
+     "Nothing: CC BY means it is public domain": 12
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 21,
+    "type": "Quiz",
+    "question": "A scan has 400,000 triangles and your share is 100,000. Which ratio do you set before opening the tool?",
+    "options": [
+     "0.1",
+     "0.25",
+     "0.4",
+     "4"
+    ],
+    "correct": [
+     "0.25"
+    ],
+    "pct_correct": "80.49%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 33,
+     "Incorrect": 8
+    },
+    "counts": {
+     "0.1": 2,
+     "0.25": 33,
+     "0.4": 4,
+     "4": 2
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 22,
+    "type": "Quiz",
+    "question": "A static scanned statue must fit the budget. Which step usually does the job?",
+    "options": [
+     "Decimation, then check the silhouette",
+     "Retopology of the whole mesh by hand",
+     "Generating a new statue from a prompt",
+     "Doubling the texture size to keep detail"
+    ],
+    "correct": [
+     "Decimation, then check the silhouette"
+    ],
+    "pct_correct": "67.44%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 14,
+     "Correct": 29
+    },
+    "counts": {
+     "Decimation, then check the silhouette": 29,
+     "Retopology of the whole mesh by hand": 9,
+     "Generating a new statue from a prompt": 3,
+     "Doubling the texture size to keep detail": 2
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 23,
+    "type": "Quiz",
+    "question": "A generated character must bend its arms and animate. What does it likely need beyond decimation?",
+    "options": [
+     "A much larger texture",
+     "More splats around the joints",
+     "Retopology: a cleaner surface",
+     "A higher refresh rate on the headset"
+    ],
+    "correct": [
+     "Retopology: a cleaner surface"
+    ],
+    "pct_correct": "74.42%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 32,
+     "Incorrect": 11
+    },
+    "counts": {
+     "A much larger texture": 0,
+     "More splats around the joints": 8,
+     "Retopology: a cleaner surface": 32,
+     "A higher refresh rate on the headset": 3
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 24,
+    "type": "Quiz",
+    "question": "You cut a texture from 4096 by 4096 to 2048 by 2048 pixels. How many pixels remain?",
+    "options": [
+     "The same number",
+     "Half",
+     "A quarter",
+     "A sixteenth"
+    ],
+    "correct": [
+     "A quarter"
+    ],
+    "pct_correct": "51.22%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 20,
+     "Correct": 21
+    },
+    "counts": {
+     "The same number": 1,
+     "Half": 18,
+     "A quarter": 21,
+     "A sixteenth": 1
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 25,
+    "type": "Quiz",
+    "question": "Which entries belong in the provenance row of a generated asset?",
+    "options": [
+     "The tool name, the date and a link to its home page",
+     "The final triangle count and the file size of the download",
+     "The full list of images the tool was trained on",
+     "Tool, exact input, attempts, licence and hand edits"
+    ],
+    "correct": [
+     "Tool, exact input, attempts, licence and hand edits"
+    ],
+    "pct_correct": "76.74%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 9,
+     "Correct": 33,
+     "Missing": 1
+    },
+    "counts": {
+     "The tool name, the date and a link to its home page": 2,
+     "The final triangle count and the file size of the download": 6,
+     "The full list of images the tool was trained on": 1,
+     "Tool, exact input, attempts, licence and hand edits": 33
+    },
+    "combos": {},
+    "robot": null
+   }
+  ]
+ },
+ {
+  "file": "GIGA-XR Quiz 5 W14 RKA Results.xlsx",
+  "title": "GIGA-XR Quiz 5: VR/AR Performance and Audio",
+  "played_on": "4 Dec 2026",
+  "players": "41 players",
+  "overall_correct": 0.6507463,
+  "questions": [
+   {
+    "num": 1,
+    "type": "Quiz",
+    "question": "At 90 Hz, how much time does the headset have to draw one frame?",
+    "options": [
+     "13.9 ms",
+     "11.1 ms",
+     "8.3 ms",
+     "16.7 ms"
+    ],
+    "correct": [
+     "11.1 ms"
+    ],
+    "pct_correct": "82.93%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 6,
+     "Correct": 34,
+     "Missing": 1
+    },
+    "counts": {
+     "13.9 ms": 2,
+     "11.1 ms": 34,
+     "8.3 ms": 3,
+     "16.7 ms": 1
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 2,
+    "type": "True or False",
+    "question": "True or false: a steady 90 FPS on your laptop shows the budget is met on a Quest 2.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     "False"
+    ],
+    "pct_correct": "61.54%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 14,
+     "Correct": 24,
+     "Missing": 1
+    },
+    "counts": {
+     "True": 14,
+     "False": 24
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 3,
+    "type": "Quiz",
+    "question": "At 72 Hz your worst view shows App GPU time 15.6 ms and 58 FPS. What is the bottleneck?",
+    "options": [
+     "The CPU",
+     "The network",
+     "The GPU",
+     "The display refresh rate"
+    ],
+    "correct": [
+     "The GPU"
+    ],
+    "pct_correct": "78.05%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 8,
+     "Correct": 32,
+     "Missing": 1
+    },
+    "counts": {
+     "The CPU": 1,
+     "The network": 3,
+     "The GPU": 32,
+     "The display refresh rate": 4
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 4,
+    "type": "Quiz",
+    "question": "At 72 Hz, App GPU time is 9 ms but FPS is only 60. Which change fits best?",
+    "options": [
+     "Raise the foveation level",
+     "Lower the resolution scale",
+     "Use a smaller texture",
+     "Cut objects and draw calls"
+    ],
+    "correct": [
+     "Cut objects and draw calls"
+    ],
+    "pct_correct": "56.10%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 17,
+     "Correct": 23,
+     "Missing": 1
+    },
+    "counts": {
+     "Raise the foveation level": 6,
+     "Lower the resolution scale": 9,
+     "Use a smaller texture": 2,
+     "Cut objects and draw calls": 23
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 5,
+    "type": "Multiple-select Quiz",
+    "question": "Multi-select: which lab headsets are in the low end class?",
+    "options": [
+     "Quest 2",
+     "Quest 3",
+     "Pico 4",
+     "Pico 4 Ultra"
+    ],
+    "correct": [
+     "Quest 2",
+     "Pico 4"
+    ],
+    "pct_correct": "87.50%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 35,
+     "Incorrect": 4,
+     "Missing": 1
+    },
+    "counts": {
+     "Quest 2": 38,
+     "Quest 3": 4,
+     "Pico 4": 36,
+     "Pico 4 Ultra": 0
+    },
+    "combos": {
+     "Pico 4 + Quest 2": 35,
+     "Quest 2 + Quest 3": 2,
+     "Pico 4 + Quest 2 + Quest 3": 1,
+     "Quest 3": 1
+    },
+    "robot": null
+   },
+   {
+    "num": 6,
+    "type": "True or False",
+    "question": "True or false: no lab headset has eye tracking, so in our lab we can only use fixed foveation.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     "True"
+    ],
+    "pct_correct": "82.93%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 6,
+     "Correct": 34,
+     "Missing": 1
+    },
+    "counts": {
+     "True": 34,
+     "False": 6
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 7,
+    "type": "Quiz",
+    "question": "What is a stale frame?",
+    "options": [
+     "A frame shown again because the app was late",
+     "A frame streamed from a cloud server",
+     "A frame drawn at low resolution near the lens edge",
+     "A frame the metrics tool fails to record"
+    ],
+    "correct": [
+     "A frame shown again because the app was late"
+    ],
+    "pct_correct": "61.54%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 24,
+     "Incorrect": 14,
+     "Missing": 1
+    },
+    "counts": {
+     "A frame shown again because the app was late": 24,
+     "A frame streamed from a cloud server": 5,
+     "A frame drawn at low resolution near the lens edge": 7,
+     "A frame the metrics tool fails to record": 2
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 8,
+    "type": "Multiple-select Quiz",
+    "question": "Multi-select: which changes buy back frame time on a standalone headset?",
+    "options": [
+     "A lighter asset",
+     "A lower resolution scale",
+     "A higher refresh rate",
+     "A stronger foveation level"
+    ],
+    "correct": [
+     "A lighter asset",
+     "A lower resolution scale",
+     "A stronger foveation level"
+    ],
+    "pct_correct": "29.27%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 28,
+     "Correct": 12,
+     "Missing": 1
+    },
+    "counts": {
+     "A lighter asset": 33,
+     "A lower resolution scale": 33,
+     "A higher refresh rate": 17,
+     "A stronger foveation level": 18
+    },
+    "combos": {
+     "A lighter asset + A lower resolution scale + A stronger foveation level": 12,
+     "A lighter asset + A lower resolution scale": 9,
+     "A higher refresh rate + A lighter asset + A lower resolution scale": 7,
+     "A higher refresh rate + A lower resolution scale": 3,
+     "A lighter asset": 2,
+     "A higher refresh rate + A lighter asset + A stronger foveation level": 2,
+     "A higher refresh rate + A stronger foveation level": 2,
+     "A higher refresh rate + A lower resolution scale + A stronger foveation level": 2,
+     "A higher refresh rate + A lighter asset": 1
+    },
+    "robot": null
+   },
+   {
+    "num": 9,
+    "type": "Quiz",
+    "question": "In this course, when is a render budget met?",
+    "options": [
+     "The worst view holds the refresh rate",
+     "The average over the whole path reaches the refresh rate",
+     "The start view holds the refresh rate",
+     "The newer headset reaches the refresh rate"
+    ],
+    "correct": [
+     "The worst view holds the refresh rate"
+    ],
+    "pct_correct": "70.73%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 11,
+     "Correct": 29,
+     "Missing": 1
+    },
+    "counts": {
+     "The worst view holds the refresh rate": 29,
+     "The average over the whole path reaches the refresh rate": 8,
+     "The start view holds the refresh rate": 1,
+     "The newer headset reaches the refresh rate": 2
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 10,
+    "type": "True or False",
+    "question": "True or false: install OVR Metrics Tool before you launch your app, or installing it will close the app.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     "True"
+    ],
+    "pct_correct": "75.00%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 30,
+     "Incorrect": 9,
+     "Missing": 1
+    },
+    "counts": {
+     "True": 30,
+     "False": 9
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 11,
+    "type": "Quiz",
+    "question": "Which description of cloud and split rendering matches the course?",
+    "options": [
+     "Both run fully on the headset, just with less detail",
+     "Split rendering draws each eye on a different chip",
+     "Cloud shares the work; split draws the whole frame on a server",
+     "Cloud draws the whole frame on a server; split shares work"
+    ],
+    "correct": [
+     "Cloud draws the whole frame on a server; split shares work"
+    ],
+    "pct_correct": "56.41%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 22,
+     "Incorrect": 16,
+     "Missing": 1
+    },
+    "counts": {
+     "Both run fully on the headset, just with less detail": 0,
+     "Split rendering draws each eye on a different chip": 3,
+     "Cloud shares the work; split draws the whole frame on a server": 13,
+     "Cloud draws the whole frame on a server; split shares work": 22
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 12,
+    "type": "Multiple-select Quiz",
+    "question": "Multi-select: which can count as evidence for a number in your GA4 report?",
+    "options": [
+     "The overlay report or its CSV",
+     "A photo of the numbers on the headset",
+     "A number an AI assistant estimated",
+     "The FPS shown in the Unity editor on a laptop"
+    ],
+    "correct": [
+     "The overlay report or its CSV",
+     "A photo of the numbers on the headset"
+    ],
+    "pct_correct": "46.34%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 19,
+     "Incorrect": 21,
+     "Missing": 1
+    },
+    "counts": {
+     "The overlay report or its CSV": 37,
+     "A photo of the numbers on the headset": 36,
+     "A number an AI assistant estimated": 5,
+     "The FPS shown in the Unity editor on a laptop": 17
+    },
+    "combos": {
+     "A photo of the numbers on the headset + The overlay report or its CSV": 19,
+     "A photo of the numbers on the headset + The FPS shown in the Unity editor on a laptop + The overlay report or its CSV": 14,
+     "A number an AI assistant estimated + A photo of the numbers on the headset": 1,
+     "A number an AI assistant estimated": 1,
+     "A number an AI assistant estimated + A photo of the numbers on the headset + The overlay report or its CSV": 1,
+     "The FPS shown in the Unity editor on a laptop + The overlay report or its CSV": 1,
+     "A number an AI assistant estimated + The FPS shown in the Unity editor on a laptop + The overlay report or its CSV": 1,
+     "A number an AI assistant estimated + The overlay report or its CSV": 1,
+     "A photo of the numbers on the headset + The FPS shown in the Unity editor on a laptop": 1
+    },
+    "robot": null
+   },
+   {
+    "num": 13,
+    "type": "Quiz",
+    "question": "Which cue mainly helps you tell a sound in front from one behind you?",
+    "options": [
+     "How your outer ear colours the sound",
+     "The time difference between the ears",
+     "The level difference between the ears",
+     "How loud the sound is overall"
+    ],
+    "correct": [
+     "How your outer ear colours the sound"
+    ],
+    "pct_correct": "62.50%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 25,
+     "Incorrect": 14,
+     "Missing": 1
+    },
+    "counts": {
+     "How your outer ear colours the sound": 25,
+     "The time difference between the ears": 5,
+     "The level difference between the ears": 8,
+     "How loud the sound is overall": 1
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 14,
+    "type": "True or False",
+    "question": "True or false: with pan (left and right only), a listener can reliably tell front from back.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     "False"
+    ],
+    "pct_correct": "77.50%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 8,
+     "Correct": 31,
+     "Missing": 1
+    },
+    "counts": {
+     "True": 8,
+     "False": 31
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 15,
+    "type": "Quiz",
+    "question": "Why does a generic HRTF sometimes swap front and back?",
+    "options": [
+     "The earphones are too quiet for the cues",
+     "Your ears differ from the ears it was made for",
+     "HRTF only works when the sound is mono",
+     "The headset has no eye tracking to correct the cues"
+    ],
+    "correct": [
+     "Your ears differ from the ears it was made for"
+    ],
+    "pct_correct": "73.17%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 10,
+     "Correct": 30,
+     "Missing": 1
+    },
+    "counts": {
+     "The earphones are too quiet for the cues": 3,
+     "Your ears differ from the ears it was made for": 30,
+     "HRTF only works when the sound is mono": 5,
+     "The headset has no eye tracking to correct the cues": 2
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 16,
+    "type": "True or False",
+    "question": "True or false: turning your head fixes most front and back confusion; a headset can use this, a laptop cannot.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     "True"
+    ],
+    "pct_correct": "97.56%",
+    "duration": "30 seconds",
+    "status": {
+     "Correct": 40,
+     "Missing": 1
+    },
+    "counts": {
+     "True": 40,
+     "False": 0
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 17,
+    "type": "Quiz",
+    "question": "Your user must find an alarm by ear. Which sound is easiest to locate?",
+    "options": [
+     "A pure 1 kHz beep",
+     "A low, steady hum",
+     "A short burst of noise",
+     "The same sound in both ears"
+    ],
+    "correct": [
+     "A short burst of noise"
+    ],
+    "pct_correct": "69.23%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 27,
+     "Incorrect": 11,
+     "Missing": 1
+    },
+    "counts": {
+     "A pure 1 kHz beep": 3,
+     "A low, steady hum": 2,
+     "A short burst of noise": 27,
+     "The same sound in both ears": 6
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 18,
+    "type": "Multiple-select Quiz",
+    "question": "Multi-select: which cues tell your ears that a sound is far away?",
+    "options": [
+     "It is quieter",
+     "More room echo compared with the direct sound",
+     "Some high frequencies are lost",
+     "Its pitch is higher"
+    ],
+    "correct": [
+     "It is quieter",
+     "More room echo compared with the direct sound",
+     "Some high frequencies are lost"
+    ],
+    "pct_correct": "20.51%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 30,
+     "Correct": 8,
+     "Missing": 1
+    },
+    "counts": {
+     "It is quieter": 31,
+     "More room echo compared with the direct sound": 22,
+     "Some high frequencies are lost": 28,
+     "Its pitch is higher": 4
+    },
+    "combos": {
+     "It is quieter + Some high frequencies are lost": 14,
+     "It is quieter + More room echo compared with the direct sound": 8,
+     "It is quieter + More room echo compared with the direct sound + Some high frequencies are lost": 8,
+     "More room echo compared with the direct sound + Some high frequencies are lost": 4,
+     "Its pitch is higher + More room echo compared with the direct sound": 2,
+     "Its pitch is higher + Some high frequencies are lost": 1,
+     "It is quieter + Its pitch is higher + Some high frequencies are lost": 1
+    },
+    "robot": null
+   },
+   {
+    "num": 19,
+    "type": "Quiz",
+    "question": "A pump must keep humming from the pump while the user turns. How should the sound be anchored?",
+    "options": [
+     "Head-locked",
+     "As an ambisonic background",
+     "As a mono sound",
+     "World-locked"
+    ],
+    "correct": [
+     "World-locked"
+    ],
+    "pct_correct": "68.29%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 11,
+     "Correct": 28,
+     "Missing": 2
+    },
+    "counts": {
+     "Head-locked": 5,
+     "As an ambisonic background": 3,
+     "As a mono sound": 3,
+     "World-locked": 28
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 20,
+    "type": "True or False",
+    "question": "True or false: ambisonics is the best choice for one object the user must find.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     "False"
+    ],
+    "pct_correct": "57.50%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 16,
+     "Correct": 23,
+     "Missing": 1
+    },
+    "counts": {
+     "True": 16,
+     "False": 23
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 21,
+    "type": "Multiple-select Quiz",
+    "question": "Multi-select: which settings make a sound spatial on your stack?",
+    "options": [
+     "Web Audio PannerNode with panningModel \"HRTF\"",
+     "A-Frame sound with positional: true",
+     "Unity Audio Source, spatial blend 3D, with a spatializer",
+     "Unity Audio Source with spatial blend 2D"
+    ],
+    "correct": [
+     "Web Audio PannerNode with panningModel \"HRTF\"",
+     "A-Frame sound with positional: true",
+     "Unity Audio Source, spatial blend 3D, with a spatializer"
+    ],
+    "pct_correct": "45.00%",
+    "duration": "60 seconds",
+    "status": {
+     "Incorrect": 21,
+     "Correct": 18,
+     "Missing": 1
+    },
+    "counts": {
+     "Web Audio PannerNode with panningModel \"HRTF\"": 34,
+     "A-Frame sound with positional: true": 26,
+     "Unity Audio Source, spatial blend 3D, with a spatializer": 37,
+     "Unity Audio Source with spatial blend 2D": 4
+    },
+    "combos": {
+     "A-Frame sound with positional: true + Unity Audio Source, spatial blend 3D, with a spatializer + Web Audio PannerNode with panningModel \"HRTF\"": 18,
+     "Unity Audio Source, spatial blend 3D, with a spatializer + Web Audio PannerNode with panningModel \"HRTF\"": 12,
+     "A-Frame sound with positional: true + Unity Audio Source, spatial blend 3D, with a spatializer": 3,
+     "A-Frame sound with positional: true + Unity Audio Source with spatial blend 2D + Unity Audio Source, spatial blend 3D, with a spatializer": 2,
+     "A-Frame sound with positional: true + Web Audio PannerNode with panningModel \"HRTF\"": 2,
+     "Unity Audio Source with spatial blend 2D + Unity Audio Source, spatial blend 3D, with a spatializer + Web Audio PannerNode with panningModel \"HRTF\"": 1,
+     "A-Frame sound with positional: true + Unity Audio Source with spatial blend 2D + Unity Audio Source, spatial blend 3D, with a spatializer + Web Audio PannerNode with panningModel \"HRTF\"": 1
+    },
+    "robot": null
+   },
+   {
+    "num": 22,
+    "type": "Quiz",
+    "question": "Your character answers a spoken question. In what order does the voice loop run?",
+    "options": [
+     "Text to speech, language model, speech to text",
+     "Speech to text, language model, text to speech",
+     "Language model, speech to text, text to speech",
+     "Speech to text, text to speech, language model"
+    ],
+    "correct": [
+     "Speech to text, language model, text to speech"
+    ],
+    "pct_correct": "77.50%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 7,
+     "Correct": 31,
+     "Missing": 2
+    },
+    "counts": {
+     "Text to speech, language model, speech to text": 4,
+     "Speech to text, language model, text to speech": 31,
+     "Language model, speech to text, text to speech": 2,
+     "Speech to text, text to speech, language model": 1
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 23,
+    "type": "Quiz",
+    "question": "In conversation, people usually start answering within about how long after the other person stops?",
+    "options": [
+     "20 ms",
+     "2 seconds",
+     "200 ms",
+     "5 seconds"
+    ],
+    "correct": [
+     "200 ms"
+    ],
+    "pct_correct": "70.00%",
+    "duration": "20 seconds",
+    "status": {
+     "Incorrect": 11,
+     "Correct": 28,
+     "Missing": 1
+    },
+    "counts": {
+     "20 ms": 1,
+     "2 seconds": 4,
+     "200 ms": 28,
+     "5 seconds": 6
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 24,
+    "type": "True or False",
+    "question": "True or false: since the cloud loop takes seconds, the character should stay still and silent until its reply is ready.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     "False"
+    ],
+    "pct_correct": "56.10%",
+    "duration": "20 seconds",
+    "status": {
+     "Correct": 23,
+     "Incorrect": 16,
+     "Missing": 2
+    },
+    "counts": {
+     "True": 16,
+     "False": 23
+    },
+    "combos": {},
+    "robot": null
+   },
+   {
+    "num": 25,
+    "type": "Multiple-select Quiz",
+    "question": "Multi-select: the user said \"drain tank 3\"; it heard \"drink tank 3\". Which responses fit the course rule?",
+    "options": [
+     "Ask \"Drain tank 3, is that right?\" before acting",
+     "Act at once, because draining is quick",
+     "Give a general reply as if it understood",
+     "Say what it heard and ask the user to repeat"
+    ],
+    "correct": [
+     "Ask \"Drain tank 3, is that right?\" before acting",
+     "Say what it heard and ask the user to repeat"
+    ],
+    "pct_correct": "61.54%",
+    "duration": "30 seconds",
+    "status": {
+     "Incorrect": 14,
+     "Correct": 24,
+     "Missing": 1
+    },
+    "counts": {
+     "Ask \"Drain tank 3, is that right?\" before acting": 33,
+     "Act at once, because draining is quick": 3,
+     "Give a general reply as if it understood": 9,
+     "Say what it heard and ask the user to repeat": 33
+    },
+    "combos": {
+     "Ask \"Drain tank 3, is that right?\" before acting + Say what it heard and ask the user to repeat": 24,
+     "Ask \"Drain tank 3, is that right?\" before acting + Give a general reply as if it understood + Say what it heard and ask the user to repeat": 5,
+     "Say what it heard and ask the user to repeat": 2,
+     "Give a general reply as if it understood + Say what it heard and ask the user to repeat": 2,
+     "Act at once, because draining is quick + Ask \"Drain tank 3, is that right?\" before acting": 2,
+     "Ask \"Drain tank 3, is that right?\" before acting": 1,
+     "Act at once, because draining is quick + Give a general reply as if it understood": 1,
+     "Ask \"Drain tank 3, is that right?\" before acting + Give a general reply as if it understood": 1
+    },
+    "robot": null
+   }
+  ]
+ }
+]

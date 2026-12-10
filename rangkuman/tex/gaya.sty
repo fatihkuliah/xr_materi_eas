@@ -1,0 +1,97 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{gaya}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{XCharter}
+\RequirePackage[semibold,scale=.95]{sourcesanspro}
+\RequirePackage[a4paper,margin=22mm,top=20mm,bottom=22mm]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{ragged2e}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage[table]{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs,tabularx,array}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.misc,fit,decorations.pathreplacing}
+\RequirePackage[none]{hyphenat}
+
+\definecolor{biru}{HTML}{1F4FD8}
+\definecolor{birumuda}{HTML}{EAF0FF}
+\definecolor{merah}{HTML}{C8231A}
+\definecolor{merahmuda}{HTML}{FDEEEC}
+\definecolor{hijau}{HTML}{147A3D}
+\definecolor{abu}{HTML}{5A6178}
+\definecolor{abumuda}{HTML}{E4E7EF}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.08}
+\AtBeginDocument{\RaggedRight}
+\setlist{itemsep=2pt,topsep=2pt,leftmargin=1.3em}
+
+% Judul bagian
+\titleformat{\section}{\sffamily\bfseries\Large\color{biru}}{\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{4pt}
+\titleformat{\subsection}{\sffamily\bfseries\large}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{abu}\judulpendek}
+\fancyfoot[R]{\sffamily\footnotesize\color{abu}\thepage}
+\newcommand{\judulpendek}{}
+
+% Halaman judul ringkas
+\newcommand{\judul}[3]{% #1 = Kuis N, #2 = judul, #3 = materi
+  \renewcommand{\judulpendek}{#1 · #2}
+  {\sffamily\color{abu}\large #1 \quad·\quad #3\par}
+  \vspace{2pt}
+  {\sffamily\bfseries\fontsize{26}{30}\selectfont #2\par}
+  \vspace{6pt}}
+
+% Kotak ide utama
+\newtcolorbox{inti}{enhanced,breakable,colback=birumuda,colframe=birumuda,
+  borderline west={3pt}{0pt}{biru},arc=0pt,boxrule=0pt,left=10pt,right=8pt,top=6pt,bottom=6pt,
+  fontupper=\large}
+% Kotak jebakan
+\newtcolorbox{jebakan}[1][Jebakan]{enhanced,breakable,colback=merahmuda,colframe=merahmuda,
+  borderline west={3pt}{0pt}{merah},arc=0pt,boxrule=0pt,left=10pt,right=8pt,top=6pt,bottom=6pt,
+  title={\sffamily\bfseries\color{merah}#1},attach title to upper={\par}}
+% Kotak contoh
+\newtcolorbox{contoh}[1][Contoh]{enhanced,breakable,colback=white,colframe=abumuda,boxrule=.8pt,arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,title={\sffamily\bfseries\color{abu}#1},attach title to upper={\par}}
+
+% Istilah pendek di teks
+\newcommand{\istilah}[1]{\textsf{\textbf{#1}}}
+
+% Soal kuis
+\newenvironment{soal}[2]{%
+  \par\medskip\begin{minipage}{\linewidth}%
+  {\sffamily\bfseries\color{biru}No.~#1}\hfill{\sffamily\small #2}\par\smallskip}%
+  {\end{minipage}\par\smallskip{\color{abumuda}\rule{\linewidth}{.6pt}}\par}
+\newenvironment{pilihan}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\itemsep}{1pt}\setlength{\topsep}{3pt}\setlength{\labelwidth}{1.2em}}}{\end{list}}
+\newcommand{\opsi}[2]{\item[\sffamily #1] #2}
+% Kunci ditaruh di bawah pilihan supaya bisa ditutup saat latihan.
+\newcommand{\jawaban}[2]{\par\smallskip
+  \begin{tcolorbox}[enhanced,breakable,colback=abumuda!40,colframe=abumuda!40,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt]
+  {\small\sffamily\bfseries\color{hijau}Jawaban: #1}\par
+  {\small #2}\end{tcolorbox}}
+\newcommand{\kenapasalah}[1]{\par\smallskip{\small\sffamily\bfseries\color{merah}Kenapa yang lain salah:}\enspace{\small #1}}
+\newcommand{\sering}[1]{{\color{merah}\bfseries sering salah · #1 benar}}
+\newcommand{\benar}[1]{{\color{abu}#1 benar}}
+\newcommand{\tipe}[1]{{\color{abu}· #1}}
+
+% Gaya TikZ bersama
+\tikzset{
+  kotak/.style={draw=biru,line width=.8pt,rounded corners=3pt,align=center,inner sep=5pt,font=\sffamily\small,fill=white},
+  kotakbiru/.style={kotak,fill=birumuda},
+  kotakmerah/.style={draw=merah,line width=.8pt,rounded corners=3pt,align=center,inner sep=5pt,font=\sffamily\small,fill=merahmuda},
+  panah/.style={-{Stealth[length=6pt]},line width=.9pt,color=biru},
+  label/.style={font=\sffamily\footnotesize,color=abu,align=center},
+}
+\setlength{\emergencystretch}{3em}
+\endinput

@@ -1,0 +1,274 @@
+\begin{soal}{1}{\sering{60.98\%}}
+A headset's cameras are covered for a moment. Which statement fits what the headset does?
+\begin{pilihan}
+  \opsi{A}{Position continues from the IMU; orientation freezes}
+  \opsi{B}{Orientation continues from the IMU; position freezes}
+  \opsi{C}{Both continue, because the IMU measures all six degrees of freedom}
+  \opsi{D}{Both freeze, because the cameras supply all of the tracking}
+\end{pilihan}
+\jawaban{B}{IMU (inertial sensor) mengukur kecepatan putar dan percepatan. IMU sangat bagus untuk \textbf{orientation}. Untuk mendapat position, percepatan harus dijumlahkan dua kali, jadi error-nya cepat menumpuk. Position butuh kamera yang melihat feature. Kamera ditutup: orientation tetap jalan, position membeku atau drift.\kenapasalah{A (9 orang) kebalikannya. C salah karena IMU tidak bisa menjaga position. D salah karena saat demo di kelas, menoleh tetap memutar view.}}
+\end{soal}
+
+\begin{soal}{2}{\sering{51.16\%}}
+In camera tracking and reconstruction, what does RANSAC do with the matched features?
+\begin{pilihan}
+  \opsi{A}{Finds extra features inside blurred or dark photos}
+  \opsi{B}{Snaps the drifting path closed when you return to the start}
+  \opsi{C}{Paints a texture on the finished mesh after reconstruction}
+  \opsi{D}{Keeps the matches that agree on one camera motion}
+\end{pilihan}
+\jawaban{D}{RANSAC mencoba banyak kemungkinan gerakan kamera secara acak, lalu memilih gerakan yang disetujui paling banyak match. Match yang tidak setuju dibuang. Jumlah match yang setuju menunjukkan seberapa kuat link-nya.\kenapasalah{C (12 orang) adalah texturing, dan B adalah loop closing. Keduanya langkah lain di pipeline, bukan RANSAC.}}
+\end{soal}
+
+\begin{soal}{3}{\sering{55.81\%}}
+You walk around a statue and end where you started. Which step removes the slowly growing drift?
+\begin{pilihan}
+  \opsi{A}{Recognising the start and closing the path}
+  \opsi{B}{Raising the resolution of every photo}
+  \opsi{C}{Dropping every blurred photo from the set}
+  \opsi{D}{Running RANSAC once on the first two photos}
+\end{pilihan}
+\jawaban{A}{Drift adalah error kecil yang menumpuk saat kamera menjelajah. Error ini dikoreksi oleh \textbf{loop closing}: tracker mengenali tempat yang sudah pernah dilihat, lalu menarik seluruh map kembali ke bentuknya. Karena itu ada capture rule ``Loop'': selesai di tempat kamu mulai.\kenapasalah{D (12 orang) salah. RANSAC hanya menyaring match antar dua foto dan tidak menghapus drift yang sudah menumpuk sepanjang jalan.}}
+\end{soal}
+
+\begin{soal}{4}{\benar{78.57\%}}
+A team stands still and turns on the spot to take 40 photos. Which capture rule does this mainly break?
+\begin{pilihan}
+  \opsi{A}{Stillness: the camera must not move at all}
+  \opsi{B}{Texture: the surface needs more pattern}
+  \opsi{C}{Parallax: you must move, not only turn}
+  \opsi{D}{Light: the room must stay evenly lit}
+\end{pilihan}
+\jawaban{C}{Berputar di tempat berarti semua foto diambil dari satu titik. Hasilnya seperti panorama (homography) dan tidak punya depth. Depth butuh \textbf{parallax}: titik yang sama dilihat dari dua tempat berbeda. Perbaikannya ada di slot PATH: berjalan mengelilingi objek.}
+\end{soal}
+
+\begin{soal}{5}{\benar{76.19\%}}
+Which subject would break both the headset tracker and your phone scan for the same reason?
+\begin{pilihan}
+  \opsi{A}{A patterned box on a desk with papers}
+  \opsi{B}{A glossy white mug on a plain table}
+  \opsi{C}{A brick wall in even daylight}
+  \opsi{D}{A bookshelf with many different covers}
+\end{pilihan}
+\jawaban{B}{Mug putih mengkilap tidak punya feature, dan pantulannya ikut bergerak saat kamera bergerak, sehingga tracker dikasih feature palsu. Shiny lebih buruk daripada plain. Penyebab ini sama untuk headset tracker dan scan HP, karena keduanya memakai algoritma yang sama.}
+\end{soal}
+
+\begin{soal}{6}{\sering{60.98\%}}
+A scene must hold 90 Hz on a headset. About how long can the GPU take to draw each frame?
+\begin{pilihan}
+  \opsi{A}{8.3 ms}
+  \opsi{B}{11.1 ms}
+  \opsi{C}{13.9 ms}
+  \opsi{D}{16.7 ms}
+\end{pilihan}
+\jawaban{B}{Waktu per frame $=1000 \div$ refresh rate. $1000 \div 90 = 11{,}1$ ms. Hafalkan: 72 Hz $=$ 13,9 ms, 90 Hz $=$ 11,1 ms, 120 Hz $=$ 8,3 ms.\kenapasalah{C (10 orang) adalah angka untuk 72 Hz, dan A untuk 120 Hz.}}
+\end{soal}
+
+\begin{soal}{7}{\benar{87.80\%}}
+A raw scan of 1.2M triangles goes into a Quest 2 scene. By Meta's Unity targets, what is the problem?
+\begin{pilihan}
+  \opsi{A}{Nothing: Quest 2 allows 1.3M to 1.8M triangles}
+  \opsi{B}{Only draw calls matter on Quest 2, not triangles}
+  \opsi{C}{The scan is too small to be worth reducing at all}
+  \opsi{D}{It alone exceeds the scene's 750k to 1M range}
+\end{pilihan}
+\jawaban{D}{Target Meta untuk busy scene di Quest 2 adalah 750k--1M triangle untuk \textbf{seluruh scene}. Satu scan 1,2 juta triangle saja sudah melewati batas itu, padahal belum ada environment, karakter, dan UI.}
+\end{soal}
+
+\begin{soal}{8}{\benar{85.37\%}}
+Half of a team's photos are dark because the room lights went off midway. Which Capture Plan slot needs repair?
+\begin{pilihan}
+  \opsi{A}{SUBJECT}
+  \opsi{B}{PATH}
+  \opsi{C}{CONDITIONS}
+  \opsi{D}{CHECK}
+\end{pilihan}
+\jawaban{C}{CONDITIONS mengatur cahaya, permukaan, dan cara memegang HP. Lampu mati di tengah capture adalah masalah cahaya.}
+\end{soal}
+
+\begin{soal}{9}{\benar{78.05\%}}
+What does a Gaussian splat store instead of a surface of triangles?
+\begin{pilihan}
+  \opsi{A}{A single image of the object from the front}
+  \opsi{B}{Millions of soft coloured blobs}
+  \opsi{C}{Only the list of camera poses and lens data}
+  \opsi{D}{A signed distance to the nearest wall}
+\end{pilihan}
+\jawaban{B}{Gaussian splat adalah awan berisi jutaan blob lembut. Setiap blob punya position, size dan shape, transparansi, dan colour yang berubah sesuai arah pandang. Tidak ada surface triangle di dalamnya.}
+\end{soal}
+
+\begin{soal}{10}{\sering{40.48\%}}
+Where can a mesh or a splat be trusted most?
+\begin{pilihan}
+  \opsi{A}{Everywhere inside the box around the object}
+  \opsi{B}{Anywhere the texture looks sharp}
+  \opsi{C}{On the side facing the first photo only}
+  \opsi{D}{Only where photos looked from}
+\end{pilihan}
+\jawaban{D}{Scan hanya bisa dipercaya di \textbf{viewing region}, yaitu daerah yang dilihat foto-fotomu. Di luar itu tool menebak, dan hasilnya bisa hole, floater, smear, atau skin.\kenapasalah{C (12 orang) salah karena satu sisi yang dilihat foto pertama terlalu sempit. Semua foto ikut menyumbang. B salah karena texture yang tajam bisa saja skin (colour yang direntangkan ke tempat yang tidak pernah dilihat). A salah karena bounding box tidak menunjukkan apa yang benar-benar dilihat kamera.}}
+\end{soal}
+
+\begin{soal}{11}{\benar{85.71\%}}
+A viewer flies behind a scanned object and finds a hole. What does Week 10 point to first?
+\begin{pilihan}
+  \opsi{A}{The camera never looked there: a PATH gap}
+  \opsi{B}{The splat count was too low to draw it properly}
+  \opsi{C}{The headset's refresh rate was too low for the view}
+  \opsi{D}{The texture was compressed too much on export}
+\end{pilihan}
+\jawaban{A}{Hole di bagian belakang berarti kamera tidak pernah melihat ke sana. Itu gap di PATH. Prinsip W10: ``change the slot, not the tool''.}
+\end{soal}
+
+\begin{soal}{12}{\sering{72.09\%}}
+Your log must state a splat count. Where does a splat PLY file give you that number?
+\begin{pilihan}
+  \opsi{A}{In the file name the tool chose}
+  \opsi{B}{In the list of camera poses and lenses}
+  \opsi{C}{In the header line element vertex}
+  \opsi{D}{In the texture size of the first photo}
+\end{pilihan}
+\jawaban{C}{File PLY dibuka dengan header teks. Baris \texttt{element vertex N} menyebut jumlah elemen, dan di file splat satu vertex $=$ satu splat. \emph{Catatan: detail format PLY ini tidak ada di halaman web, jadi dari kunci Kahoot.}}
+\end{soal}
+
+\begin{soal}{13}{\benar{95.24\%}}
+Which subject is hardest for any scan made from photos?
+\begin{pilihan}
+  \opsi{A}{A woven wicker basket}
+  \opsi{B}{A carved wooden box}
+  \opsi{C}{A brick garden planter}
+  \opsi{D}{A glass bottle}
+\end{pilihan}
+\jawaban{D}{Kaca transparan dan memantulkan cahaya, jadi tidak punya feature yang tetap. Ini kasus terburuk photogrammetry (lemah di shiny, see-through, plain, thin). Anyaman, ukiran, dan bata justru kaya feature.}
+\end{soal}
+
+\begin{soal}{14}{\sering{73.81\%}}
+A cleaned splat still shows a stranger's face in the background. What is the best step?
+\begin{pilihan}
+  \opsi{A}{Keep it: places outdoors are always public}
+  \opsi{B}{Remove those splats and log the edit}
+  \opsi{C}{Blur the face in the demo video only}
+  \opsi{D}{Keep it and credit the stranger in the README}
+\end{pilihan}
+\jawaban{B}{Aturan kuliah: tidak boleh ada orang dan layar berisi data pribadi di scan (UU PDP). Wajah orang asing harus \textbf{dihapus dari asset-nya} (hapus splat-nya), lalu editan dicatat di provenance (hand edits).\kenapasalah{C (10 orang) salah karena blur hanya di video. Asset-nya masih membawa wajah orang itu. A salah karena tempat publik tidak berarti wajah boleh disebar.}}
+\end{soal}
+
+\begin{soal}{15}{\sering{72.50\%}}
+Your app needs the scanned room to take part in collisions with an avatar. Which output fits better?
+\begin{pilihan}
+  \opsi{A}{A splat, because it has far more points}
+  \opsi{B}{A NeRF, because it has learned the whole room}
+  \opsi{C}{A mesh, because it has an explicit surface}
+  \opsi{D}{Either one, because both store a real surface}
+\end{pilihan}
+\jawaban{C}{Collision butuh \textbf{surface}. Mesh punya surface eksplisit. Splat hanya appearance, jadi tangan atau avatar bisa menembusnya.\kenapasalah{B (6 orang) salah. Jumlah titik tidak membuat splat punya surface. D juga salah karena NeRF dan splat sama-sama tidak menyimpan surface.}}
+\end{soal}
+
+\begin{soal}{16}{\sering{56.10\%}}
+Why did 3D Gaussian Splatting (Kerbl et al., 2023) matter for viewing scans?
+\begin{pilihan}
+  \opsi{A}{It renders radiance fields in real time}
+  \opsi{B}{It removes the need for photos of the scene}
+  \opsi{C}{It turns a scan into an exact CAD model}
+  \opsi{D}{It guarantees correct sides nobody photographed}
+\end{pilihan}
+\jawaban{A}{Judul paper Kerbl dkk. (2023): \emph{3D Gaussian splatting for real-time radiance field rendering}. Sebelumnya NeRF bagus tapi lambat di-train dan lambat digambar. Splat digambar dengan cara sort dan blend sehingga \textbf{real time}.\kenapasalah{B (5 orang) salah karena splat tetap butuh foto. D juga salah karena splat tetap menebak di sisi yang tidak difoto.}}
+\end{soal}
+
+\begin{soal}{17}{\benar{81.40\%}}
+The back of the batik box was never photographed. What do the scan and a generated model show there?
+\begin{pilihan}
+  \opsi{A}{Holes in both, because neither was shown that side at all}
+  \opsi{B}{The real back, copied exactly, by both of them}
+  \opsi{C}{Scan: an invented back. Generator: a hole}
+  \opsi{D}{Scan: a hole. Generator: an invented, confident back}
+\end{pilihan}
+\jawaban{D}{Scan jujur: sisi yang tidak difoto jadi \textbf{hole}. Generated model tidak pernah melihat sisi mana pun, jadi semua sisi ditebak. Hasilnya bagian belakang yang tampak yakin dengan pola yang sebenarnya tidak ada. ``Which one is lying?''}
+\end{soal}
+
+\begin{soal}{18}{\benar{92.68\%}}
+A generated mesh looks wrong when your scene lights it from another side. What is the likely cause?
+\begin{pilihan}
+  \opsi{A}{Too few triangles in the mesh}
+  \opsi{B}{Shadows painted into its texture}
+  \opsi{C}{A missing licence line in the README}
+  \opsi{D}{A refresh rate that is far too low}
+\end{pilihan}
+\jawaban{B}{Generated texture sering membawa cahaya dan bayangan yang sudah terlukis (baked lighting). Saat scene-mu menyinari dari arah lain, bayangan palsu itu terlihat salah.}
+\end{soal}
+
+\begin{soal}{19}{\benar{97.56\%}}
+Which input is allowed for image to 3D in Group Assignment 3?
+\begin{pilihan}
+  \opsi{A}{Your own photo of the object}
+  \opsi{B}{A screenshot of a character from a popular game}
+  \opsi{C}{A photo of a famous person found online}
+  \opsi{D}{A product box with its brand logo}
+\end{pilihan}
+\jawaban{A}{Input image harus foto atau gambar milikmu sendiri, atau yang licence-nya bisa kamu tunjukkan. Karakter game, wajah orang terkenal, dan logo brand bukan milikmu.}
+\end{soal}
+
+\begin{soal}{20}{\sering{65.85\%}}
+A free plan gives your output a CC BY 4.0 licence. What must your team do?
+\begin{pilihan}
+  \opsi{A}{Pay the tool a fee for each download}
+  \opsi{B}{Delete the asset once the demo is over}
+  \opsi{C}{Credit the tool in the app or README}
+  \opsi{D}{Nothing: CC BY means it is public domain}
+\end{pilihan}
+\jawaban{C}{CC BY 4.0 artinya boleh dipakai, tapi \textbf{wajib credit} tool-nya di app atau README.\kenapasalah{D (12 orang) salah. CC BY bukan public domain, karena ``BY'' berarti attribution.}}
+\end{soal}
+
+\begin{soal}{21}{\benar{80.49\%}}
+A scan has 400,000 triangles and your share is 100,000. Which ratio do you set before opening the tool?
+\begin{pilihan}
+  \opsi{A}{0.1}
+  \opsi{B}{0.25}
+  \opsi{C}{0.4}
+  \opsi{D}{4}
+\end{pilihan}
+\jawaban{B}{ratio $=$ share $\div$ count $= 100.000 \div 400.000 = 0{,}25$. Tentukan ratio ini sebelum membuka tool.}
+\end{soal}
+
+\begin{soal}{22}{\sering{67.44\%}}
+A static scanned statue must fit the budget. Which step usually does the job?
+\begin{pilihan}
+  \opsi{A}{Decimation, then check the silhouette}
+  \opsi{B}{Retopology of the whole mesh by hand}
+  \opsi{C}{Generating a new statue from a prompt}
+  \opsi{D}{Doubling the texture size to keep detail}
+\end{pilihan}
+\jawaban{A}{Untuk objek statis, decimation saja biasanya cukup (cepat, di Blender cukup Decimate modifier dengan ratio). Setelah itu cek silhouette dari empat look.\kenapasalah{B (9 orang) salah. Retopology lambat dan hanya worth it kalau objeknya harus bend, animate, atau diedit.}}
+\end{soal}
+
+\begin{soal}{23}{\sering{74.42\%}}
+A generated character must bend its arms and animate. What does it likely need beyond decimation?
+\begin{pilihan}
+  \opsi{A}{A much larger texture}
+  \opsi{B}{More splats around the joints}
+  \opsi{C}{Retopology: a cleaner surface}
+  \opsi{D}{A higher refresh rate on the headset}
+\end{pilihan}
+\jawaban{C}{Karakter yang bergerak butuh \textbf{retopology}, yaitu surface baru yang bersih supaya deform dan texture-nya bagus. Decimation hanya mengurangi triangle dan edge-nya jadi berantakan.\kenapasalah{B (8 orang) salah karena splat tidak bisa di-rig untuk animasi. Tidak ada surface yang bisa ditekuk.}}
+\end{soal}
+
+\begin{soal}{24}{\sering{51.22\%}}
+You cut a texture from 4096 by 4096 to 2048 by 2048 pixels. How many pixels remain?
+\begin{pilihan}
+  \opsi{A}{The same number}
+  \opsi{B}{Half}
+  \opsi{C}{A quarter}
+  \opsi{D}{A sixteenth}
+\end{pilihan}
+\jawaban{C}{Sisi jadi setengah, jadi jumlah pixel $= \tfrac12 \times \tfrac12 = \tfrac14$. Dari 16,8 juta menjadi 4,2 juta pixel. Kebalikannya: 4096$\times$4096 punya 4$\times$ pixel 2048$\times$2048.\kenapasalah{B (18 orang) salah karena hanya menghitung satu sisi. Lebar \emph{dan} tinggi sama-sama dibagi dua.}}
+\end{soal}
+
+\begin{soal}{25}{\benar{76.74\%}}
+Which entries belong in the provenance row of a generated asset?
+\begin{pilihan}
+  \opsi{A}{The tool name, the date and a link to its home page}
+  \opsi{B}{The final triangle count and the file size of the download}
+  \opsi{C}{The full list of images the tool was trained on}
+  \opsi{D}{Tool, exact input, attempts, licence and hand edits}
+\end{pilihan}
+\jawaban{D}{Provenance row untuk generated asset: tool dan versi, exact prompt atau input image, tanggal dan akun, jumlah attempt, licence dan credit, serta hand edits.}
+\end{soal}

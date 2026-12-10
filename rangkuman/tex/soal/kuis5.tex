@@ -1,0 +1,260 @@
+\begin{soal}{1}{\benar{82.93\%}}
+At 90 Hz, how much time does the headset have to draw one frame?
+\begin{pilihan}
+  \opsi{A}{13.9 ms}
+  \opsi{B}{11.1 ms}
+  \opsi{C}{8.3 ms}
+  \opsi{D}{16.7 ms}
+\end{pilihan}
+\jawaban{B}{$1000 \div 90 = 11{,}1$ ms per frame. Semua isi scene harus selesai digambar dalam waktu itu, dua kali (sekali per mata).}
+\end{soal}
+
+\begin{soal}{2}{\sering{61.54\%} \tipe{True/False}}
+True or false: a steady 90 FPS on your laptop shows the budget is met on a Quest 2.
+\begin{pilihan}
+  \opsi{A}{True}
+  \opsi{B}{False}
+\end{pilihan}
+\jawaban{B}{Salah. Laptop punya chip dan layar yang berbeda, dan tidak punya headset compositor. FPS di laptop hanya membuktikan build-nya \emph{jalan}, bukan budget-nya \emph{terpenuhi}. Ukur di headset dengan OVR Metrics Tool.\kenapasalah{14 orang menjawab True. Ini jebakan utama W12: ``a budget that is never measured is a guess''.}}
+\end{soal}
+
+\begin{soal}{3}{\benar{78.05\%}}
+At 72 Hz your worst view shows App GPU time 15.6 ms and 58 FPS. What is the bottleneck?
+\begin{pilihan}
+  \opsi{A}{The CPU}
+  \opsi{B}{The network}
+  \opsi{C}{The GPU}
+  \opsi{D}{The display refresh rate}
+\end{pilihan}
+\jawaban{C}{Rule 72 Hz: FPS di bawah 72 dan App GPU time di atas 13,9 ms berarti \textbf{GPU bound}. 15,6 ms $>$ 13,9 ms.}
+\end{soal}
+
+\begin{soal}{4}{\sering{56.10\%}}
+At 72 Hz, App GPU time is 9 ms but FPS is only 60. Which change fits best?
+\begin{pilihan}
+  \opsi{A}{Raise the foveation level}
+  \opsi{B}{Lower the resolution scale}
+  \opsi{C}{Use a smaller texture}
+  \opsi{D}{Cut objects and draw calls}
+\end{pilihan}
+\jawaban{D}{App GPU time 9 ms masih di bawah 13,9 ms, tapi FPS tetap di bawah 72. Berarti GPU tidak kewalahan, dan bottleneck-nya CPU (\textbf{CPU bound}). Perbaikannya: kurangi objek dan draw call.\kenapasalah{A, B, dan C (17 orang) adalah perbaikan untuk GPU bound, karena mengurangi pixel atau membuat asset lebih ringan. GPU-nya sedang tidak bermasalah.}}
+\end{soal}
+
+\begin{soal}{5}{\benar{87.50\%} \tipe{multi-select}}
+Multi-select: which lab headsets are in the low end class?
+\begin{pilihan}
+  \opsi{A}{Quest 2}
+  \opsi{B}{Quest 3}
+  \opsi{C}{Pico 4}
+  \opsi{D}{Pico 4 Ultra}
+\end{pilihan}
+\jawaban{A dan C}{Kelas low end (XR2 Gen 1): Quest 2 dan Pico 4. Kelas newer (XR2 Gen 2): Quest 3 dan Pico 4 Ultra. Pasangan Pico masih working assumption sampai diukur.}
+\end{soal}
+
+\begin{soal}{6}{\benar{82.93\%} \tipe{True/False}}
+True or false: no lab headset has eye tracking, so in our lab we can only use fixed foveation.
+\begin{pilihan}
+  \opsi{A}{True}
+  \opsi{B}{False}
+\end{pilihan}
+\jawaban{A}{Benar. Tidak ada headset di lab yang punya eye tracking, jadi sharp zone tidak bisa mengikuti arah pandang. Yang dipakai adalah fixed foveation (bagian tengah tiap lensa tajam, pinggirnya lebih kasar).}
+\end{soal}
+
+\begin{soal}{7}{\sering{61.54\%}}
+What is a stale frame?
+\begin{pilihan}
+  \opsi{A}{A frame shown again because the app was late}
+  \opsi{B}{A frame streamed from a cloud server}
+  \opsi{C}{A frame drawn at low resolution near the lens edge}
+  \opsi{D}{A frame the metrics tool fails to record}
+\end{pilihan}
+\jawaban{A}{Stale frame: frame lama yang ditampilkan lagi karena app terlambat menyelesaikan frame baru. Beberapa stale frame berturut-turut terasa sebagai stutter.}
+\end{soal}
+
+\begin{soal}{8}{\sering{29.27\%} \tipe{multi-select}}
+Multi-select: which changes buy back frame time on a standalone headset?
+\begin{pilihan}
+  \opsi{A}{A lighter asset}
+  \opsi{B}{A lower resolution scale}
+  \opsi{C}{A higher refresh rate}
+  \opsi{D}{A stronger foveation level}
+\end{pilihan}
+\jawaban{A dan B dan D}{Tiga lever yang menghemat waktu: asset lebih ringan, resolution scale lebih rendah, dan foveation lebih kuat. Lever keempat adalah refresh rate yang \textbf{lebih rendah}, bukan lebih tinggi. Refresh rate lebih tinggi justru membuat waktu per frame lebih pendek (90 Hz hanya 11,1 ms).\kenapasalah{Hanya 29\% yang benar. Banyak yang lupa memilih foveation, dan 17 orang memilih ``higher refresh rate''. Ingat: angka Hz naik, waktu per frame turun.}}
+\end{soal}
+
+\begin{soal}{9}{\sering{70.73\%}}
+In this course, when is a render budget met?
+\begin{pilihan}
+  \opsi{A}{The worst view holds the refresh rate}
+  \opsi{B}{The average over the whole path reaches the refresh rate}
+  \opsi{C}{The start view holds the refresh rate}
+  \opsi{D}{The newer headset reaches the refresh rate}
+\end{pilihan}
+\jawaban{A}{Aturan kuliah: budget dianggap terpenuhi hanya kalau \textbf{worst view} (view dengan triangle atau splat terbanyak) mempertahankan refresh rate. Rata-rata di view yang tenang tidak dihitung.}
+\end{soal}
+
+\begin{soal}{10}{\benar{75.00\%} \tipe{True/False}}
+True or false: install OVR Metrics Tool before you launch your app, or installing it will close the app.
+\begin{pilihan}
+  \opsi{A}{True}
+  \opsi{B}{False}
+\end{pilihan}
+\jawaban{A}{Benar. Install OVR Metrics Tool sebelum menjalankan app. Kalau di-install saat app berjalan, sistem akan menutup app-mu.}
+\end{soal}
+
+\begin{soal}{11}{\sering{56.41\%}}
+Which description of cloud and split rendering matches the course?
+\begin{pilihan}
+  \opsi{A}{Both run fully on the headset, just with less detail}
+  \opsi{B}{Split rendering draws each eye on a different chip}
+  \opsi{C}{Cloud shares the work; split draws the whole frame on a server}
+  \opsi{D}{Cloud draws the whole frame on a server; split shares work}
+\end{pilihan}
+\jawaban{D}{Cloud rendering: server menggambar \textbf{seluruh} frame lalu men-stream-nya ke headset. Split rendering: pekerjaannya \textbf{dibagi} antara server dan headset.\kenapasalah{C (13 orang) tertukar, definisinya dibalik.}}
+\end{soal}
+
+\begin{soal}{12}{\sering{46.34\%} \tipe{multi-select}}
+Multi-select: which can count as evidence for a number in your GA4 report?
+\begin{pilihan}
+  \opsi{A}{The overlay report or its CSV}
+  \opsi{B}{A photo of the numbers on the headset}
+  \opsi{C}{A number an AI assistant estimated}
+  \opsi{D}{The FPS shown in the Unity editor on a laptop}
+\end{pilihan}
+\jawaban{A dan B}{Bukti yang sah adalah angka dari headset: overlay report atau CSV-nya, atau foto yang jelas dari angka di headset, ditambah screenshot di worst view. Angka dari AI dan FPS dari Unity editor di laptop tidak dihitung.\kenapasalah{17 orang ikut memilih FPS di Unity editor. Itu angka laptop, bukan headset. AI boleh membantu \emph{menjelaskan} angka, tapi tidak boleh \emph{memberi} angka.}}
+\end{soal}
+
+\begin{soal}{13}{\sering{62.50\%}}
+Which cue mainly helps you tell a sound in front from one behind you?
+\begin{pilihan}
+  \opsi{A}{How your outer ear colours the sound}
+  \opsi{B}{The time difference between the ears}
+  \opsi{C}{The level difference between the ears}
+  \opsi{D}{How loud the sound is overall}
+\end{pilihan}
+\jawaban{A}{Time difference dan level difference hanya membedakan kiri dan kanan. Sumber suara di depan dan di belakang bisa menghasilkan time dan level difference yang sama. Yang membedakan depan dan belakang (juga atas dan bawah) adalah lipatan \textbf{daun telinga (outer ear)}, yang mengubah warna suara sesuai arah datangnya.\kenapasalah{C (8 orang) dan B (5 orang) memilih level atau time difference. Keduanya hanya untuk kiri dan kanan.}}
+\end{soal}
+
+\begin{soal}{14}{\benar{77.50\%} \tipe{True/False}}
+True or false: with pan (left and right only), a listener can reliably tell front from back.
+\begin{pilihan}
+  \opsi{A}{True}
+  \opsi{B}{False}
+\end{pilihan}
+\jawaban{B}{Salah. Pan hanya menggeser suara di antara dua telinga. Kiri dan kanan jadi mudah, tapi depan dan belakang terdengar sama.}
+\end{soal}
+
+\begin{soal}{15}{\sering{73.17\%}}
+Why does a generic HRTF sometimes swap front and back?
+\begin{pilihan}
+  \opsi{A}{The earphones are too quiet for the cues}
+  \opsi{B}{Your ears differ from the ears it was made for}
+  \opsi{C}{HRTF only works when the sound is mono}
+  \opsi{D}{The headset has no eye tracking to correct the cues}
+\end{pilihan}
+\jawaban{B}{App memakai satu generic HRTF untuk semua orang. Bentuk telingamu berbeda, jadi filternya sedikit salah untukmu. Akibatnya depan dan belakang tertukar, dan kadang suara terasa ada di dalam kepala.}
+\end{soal}
+
+\begin{soal}{16}{\benar{97.56\%} \tipe{True/False}}
+True or false: turning your head fixes most front and back confusion; a headset can use this, a laptop cannot.
+\begin{pilihan}
+  \opsi{A}{True}
+  \opsi{B}{False}
+\end{pilihan}
+\jawaban{A}{Benar. Menoleh memperbaiki sebagian besar front--back confusion. Kalau suara makin keras di telinga yang menjauhinya, berarti sumbernya di belakang. Headset men-track kepala, laptop tidak.}
+\end{soal}
+
+\begin{soal}{17}{\sering{69.23\%}}
+Your user must find an alarm by ear. Which sound is easiest to locate?
+\begin{pilihan}
+  \opsi{A}{A pure 1 kHz beep}
+  \opsi{B}{A low, steady hum}
+  \opsi{C}{A short burst of noise}
+  \opsi{D}{The same sound in both ears}
+\end{pilihan}
+\jawaban{C}{Suara broadband (noise burst, klik, langkah kaki) punya banyak frekuensi, jadi membawa semua cue. Pure tone hanya satu frekuensi sehingga sulit dicari.\kenapasalah{D (6 orang) salah. Suara yang sama persis di kedua telinga adalah mono, jadi tidak ada arah sama sekali.}}
+\end{soal}
+
+\begin{soal}{18}{\sering{20.51\%} \tipe{multi-select}}
+Multi-select: which cues tell your ears that a sound is far away?
+\begin{pilihan}
+  \opsi{A}{It is quieter}
+  \opsi{B}{More room echo compared with the direct sound}
+  \opsi{C}{Some high frequencies are lost}
+  \opsi{D}{Its pitch is higher}
+\end{pilihan}
+\jawaban{A dan B dan C}{Tiga distance cue: lebih pelan, lebih banyak \textbf{room echo} dibanding suara langsungnya, dan frekuensi tinggi hilang. Pitch tidak berubah karena jarak.\kenapasalah{Hanya 21\% benar. Kebanyakan lupa memilih echo atau high frequency. Ingat ketiganya: quieter, more echo, less treble.}}
+\end{soal}
+
+\begin{soal}{19}{\sering{68.29\%}}
+A pump must keep humming from the pump while the user turns. How should the sound be anchored?
+\begin{pilihan}
+  \opsi{A}{Head-locked}
+  \opsi{B}{As an ambisonic background}
+  \opsi{C}{As a mono sound}
+  \opsi{D}{World-locked}
+\end{pilihan}
+\jawaban{D}{World-locked: suara tetap di sumbernya walaupun kamu menoleh. Contohnya mesin yang berdengung dari mesinnya.\kenapasalah{A salah karena head-locked ikut bergerak dengan kepala, jadi suara dunia yang dibuat head-locked merusak presence. B (ambisonic) adalah medan suara latar, bukan suara satu objek.}}
+\end{soal}
+
+\begin{soal}{20}{\sering{57.50\%} \tipe{True/False}}
+True or false: ambisonics is the best choice for one object the user must find.
+\begin{pilihan}
+  \opsi{A}{True}
+  \opsi{B}{False}
+\end{pilihan}
+\jawaban{B}{Salah. Ambisonics adalah medan suara utuh di sekitar pendengar. Cocok untuk hujan, kerumunan, lantai pabrik, dan video 360, tapi \textbf{bukan} untuk satu benda yang harus dicari user. Untuk itu pakai world-locked dengan suara broadband.}
+\end{soal}
+
+\begin{soal}{21}{\sering{45.00\%} \tipe{multi-select}}
+Multi-select: which settings make a sound spatial on your stack?
+\begin{pilihan}
+  \opsi{A}{Web Audio PannerNode with panningModel ``HRTF''}
+  \opsi{B}{A-Frame sound with positional: true}
+  \opsi{C}{Unity Audio Source, spatial blend 3D, with a spatializer}
+  \opsi{D}{Unity Audio Source with spatial blend 2D}
+\end{pilihan}
+\jawaban{A dan B dan C}{Tiga cara membuat suara spatial: Web Audio \texttt{PannerNode} dengan \texttt{panningModel = ``HRTF''}, A-Frame \texttt{sound} dengan \texttt{positional: true}, dan Unity Audio Source dengan spatial blend 3D plus spatializer. Spatial blend 2D artinya suaranya tidak spatial.\kenapasalah{Banyak yang lupa A-Frame \texttt{positional: true}. Setting itu juga membuat suara spatial.}}
+\end{soal}
+
+\begin{soal}{22}{\benar{77.50\%}}
+Your character answers a spoken question. In what order does the voice loop run?
+\begin{pilihan}
+  \opsi{A}{Text to speech, language model, speech to text}
+  \opsi{B}{Speech to text, language model, text to speech}
+  \opsi{C}{Language model, speech to text, text to speech}
+  \opsi{D}{Speech to text, text to speech, language model}
+\end{pilihan}
+\jawaban{B}{Voice loop: \textbf{hear} (speech to text) $\to$ \textbf{think} (language model dengan Character Card) $\to$ \textbf{speak} (text to speech).}
+\end{soal}
+
+\begin{soal}{23}{\sering{70.00\%}}
+In conversation, people usually start answering within about how long after the other person stops?
+\begin{pilihan}
+  \opsi{A}{20 ms}
+  \opsi{B}{2 seconds}
+  \opsi{C}{200 ms}
+  \opsi{D}{5 seconds}
+\end{pilihan}
+\jawaban{C}{Dalam percakapan, orang biasanya mulai menjawab sekitar \textbf{200 ms} setelah lawan bicara berhenti (Stivers dkk. 2009). Voice loop lewat cloud butuh beberapa detik.}
+\end{soal}
+
+\begin{soal}{24}{\sering{56.10\%} \tipe{True/False}}
+True or false: since the cloud loop takes seconds, the character should stay still and silent until its reply is ready.
+\begin{pilihan}
+  \opsi{A}{True}
+  \opsi{B}{False}
+\end{pilihan}
+\jawaban{B}{Salah. Gap beberapa detik tidak bisa dihilangkan, tapi bisa diisi. Karakter harus \textbf{langsung} menunjukkan bahwa ia mendengar: mengangguk, bunyi pendek, atau lampu ``thinking''.}
+\end{soal}
+
+\begin{soal}{25}{\sering{61.54\%} \tipe{multi-select}}
+Multi-select: the user said ``drain tank 3''; it heard ``drink tank 3''. Which responses fit the course rule?
+\begin{pilihan}
+  \opsi{A}{Ask ``Drain tank 3, is that right?'' before acting}
+  \opsi{B}{Act at once, because draining is quick}
+  \opsi{C}{Give a general reply as if it understood}
+  \opsi{D}{Say what it heard and ask the user to repeat}
+\end{pilihan}
+\jawaban{A dan D}{Drain tank adalah aksi yang mahal, jadi harus dicek dulu: konfirmasi (``Drain tank 3, is that right?''), atau sebutkan apa yang ia dengar lalu minta user mengulang. Aturannya: \emph{never pretend to understand}.\kenapasalah{C (9 orang) adalah pura-pura mengerti, yang justru dilarang. B salah karena aksi mahal tidak boleh langsung dijalankan.}}
+\end{soal}

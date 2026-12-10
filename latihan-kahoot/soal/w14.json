@@ -1,0 +1,651 @@
+{
+ "id": "w14",
+ "title": "Latihan W14 · Says who? Evaluasi XR",
+ "timeLimit": 30,
+ "questions": [
+  {
+   "id": "k14-lat-01",
+   "question": "The four drawers before you believe a claim (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "WHO",
+    "TASK",
+    "MEASURE",
+    "COMPARED WITH"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "Siapa, tugas apa, instrumen apa, dibandingkan dengan apa."
+  },
+  {
+   "id": "k14-lat-02",
+   "question": "\"Residents rated it 4.3 out of 5\" — the biggest problem?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "The number is too low",
+    "Ratings are banned in XR",
+    "It must be false",
+    "It cannot be checked: rated on what, by whom, against what?"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "None of these numbers is necessarily false. They just cannot be checked."
+  },
+  {
+   "id": "k14-lat-03",
+   "question": "\"30% faster with AR\" — operators did AR second. What may explain part of it?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Practice from the first run",
+    "Cybersickness",
+    "The SUS score",
+    "A higher refresh rate"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Order effect: latihan dari kondisi pertama."
+  },
+  {
+   "id": "k14-lat-04",
+   "question": "\"No one got sick\" — sickness was asked before the session only. The flaw?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Too many testers",
+    "Nobody was asked afterwards",
+    "Seated testing is unsafe",
+    "SSQ is not for headsets"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "SSQ harus sesudah headset."
+  },
+  {
+   "id": "k14-lat-05",
+   "question": "Rothbaum et al. (2000) used which test after fear-of-flying treatment?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "A real round-trip flight",
+    "A SUS score",
+    "Only a questionnaire",
+    "A VR flight only"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Task nyata sebagai tes."
+  },
+  {
+   "id": "k14-lat-06",
+   "question": "In the flying study, how many of 15 wait-list participants flew?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "14",
+    "1",
+    "7",
+    "0"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Hanya 1 dari 15."
+  },
+  {
+   "id": "k14-lat-07",
+   "question": "By the 6-month follow-up, what share of treated participants had flown?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "100%",
+    "50%",
+    "93%",
+    "30%"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "93%."
+  },
+  {
+   "id": "k14-lat-08",
+   "question": "What did the two flying treatments compare?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Virtual airplane vs real airport exposure (plus wait-list)",
+    "Pilot vs full study",
+    "SUS vs IPQ",
+    "Quest 2 vs Quest 3"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Keduanya mengalahkan wait-list dan tidak berbeda satu sama lain."
+  },
+  {
+   "id": "k14-lat-09",
+   "question": "Boeing AR wiring: reported improvement in first-time quality?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "13%",
+    "93%",
+    "90%",
+    "30%"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "90% quality, 30% waktu. Cara ukurnya tidak disebut."
+  },
+  {
+   "id": "k14-lat-10",
+   "question": "What should you do with the Boeing numbers?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Average them",
+    "Treat them as proven",
+    "Find the original before you build on it",
+    "Dismiss them"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Normal untuk laporan industri."
+  },
+  {
+   "id": "k14-lat-11",
+   "question": "Robot arm study: closest the robot came to a palm?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "3.4 cm",
+    "25 cm",
+    "0 cm",
+    "13 cm"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Rata-rata 25 cm, tidak pernah di bawah 13 cm. 13 participant."
+  },
+  {
+   "id": "k14-lat-12",
+   "question": "Why was video see-through fastest possibly unfair?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "It was tested last",
+    "It had the most participants",
+    "It used eye tracking",
+    "Users already knew it from the pilot study"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Familiarity can win a race."
+  },
+  {
+   "id": "k14-lat-13",
+   "question": "The LLM-steered rover chapter…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Describes how it works but reports no user study",
+    "Reports SUS 85",
+    "Compares three headsets",
+    "Reports 13 participants"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Single-turn, cek balasan tiap 2 detik."
+  },
+  {
+   "id": "k14-lat-14",
+   "question": "Your question: \"Can people use it?\" Instrument?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "IPQ",
+    "SUS",
+    "SSQ",
+    "VLAT"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Usability = SUS."
+  },
+  {
+   "id": "k14-lat-15",
+   "question": "Your claim: \"People feel they are there.\" Instrument?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "None",
+    "SUS",
+    "SSQ",
+    "IPQ"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Presence = IPQ, hanya kalau presence bagian dari klaim."
+  },
+  {
+   "id": "k14-lat-16",
+   "question": "Which instrument belongs in every headset study?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "SUS",
+    "NASA-TLX",
+    "SSQ",
+    "IPQ"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Cybersickness selalu dicek."
+  },
+  {
+   "id": "k14-lat-17",
+   "question": "\"A questionnaire tells you how it felt. Watching tells you…\"",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "…where it broke",
+    "…the frame rate",
+    "…nothing",
+    "…the SUS score"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Catat completion, waktu, tempat macet, ucapan user."
+  },
+  {
+   "id": "k14-lat-18",
+   "question": "How many statements in SUS?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "10",
+    "16",
+    "5",
+    "14"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "SUS 10, IPQ 14, SSQ 16."
+  },
+  {
+   "id": "k14-lat-19",
+   "question": "SUS: how is an even item scored?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Answer minus 1",
+    "Answer as is",
+    "5 minus the answer",
+    "Answer times 2.5"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Ganjil: jawaban − 1. Genap: 5 − jawaban. Total × 2,5."
+  },
+  {
+   "id": "k14-lat-20",
+   "question": "Someone answers 3 on all ten SUS items. Score?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "60",
+    "75",
+    "30",
+    "50"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "(5×2 + 5×2) × 2,5 = 50."
+  },
+  {
+   "id": "k14-lat-21",
+   "question": "A SUS of 70 means 70% of users were satisfied.",
+   "origin": "latihan",
+   "type": "truefalse",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Salah. SUS 0–100 bukan persen."
+  },
+  {
+   "id": "k14-lat-22",
+   "question": "IPQ items are answered on…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "1 to 5",
+    "0 to 3",
+    "0 to 100",
+    "A 7-point scale from −3 to +3"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "14 item, 7 poin."
+  },
+  {
+   "id": "k14-lat-23",
+   "question": "Which IPQ items are reversed?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "SP1, INV1, REAL4",
+    "All even items",
+    "SP2, INV3, REAL1",
+    "None"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Dibalik dulu, lalu mean per bagian."
+  },
+  {
+   "id": "k14-lat-24",
+   "question": "The four IPQ parts (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "General presence",
+    "Spatial presence",
+    "Involvement",
+    "Experienced realism"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "1 + 5 + 4 + 4 = 14 item, dilaporkan per bagian."
+  },
+  {
+   "id": "k14-lat-25",
+   "question": "What do you ask BEFORE the headset?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "The SUS",
+    "\"Are you in your usual state of health?\"",
+    "The full SSQ",
+    "The IPQ"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "SSQ sebelum sesi bisa priming orang melaporkan sakit lebih banyak."
+  },
+  {
+   "id": "k14-lat-26",
+   "question": "SSQ symptoms are rated…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "0 to 3 (none to severe)",
+    "−3 to +3",
+    "1 to 5",
+    "0 to 100"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "16 gejala."
+  },
+  {
+   "id": "k14-lat-27",
+   "question": "SSQ total severity =",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "(N + O + D) × 3.74",
+    "N × 9.54",
+    "(N + O + D) × 2.5",
+    "Mean of all items"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Bobot subscale N 9,54, O 7,58, D 13,92."
+  },
+  {
+   "id": "k14-lat-28",
+   "question": "Within subjects designs suffer from…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Needing more people",
+    "Carry-over: learning, fatigue, sickness",
+    "No comparison at all",
+    "Reversed items"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Perbaiki dengan counterbalance."
+  },
+  {
+   "id": "k14-lat-29",
+   "question": "Counterbalancing means…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Half do A first, half do B first",
+    "Reversing SUS items",
+    "Everyone does A only",
+    "Testing twice as many people"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Mengatasi order effect."
+  },
+  {
+   "id": "k14-lat-30",
+   "question": "Between subjects: the trade-off?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "No carry-over, but you need more people",
+    "No need for a pilot",
+    "Only works with SUS",
+    "Fewer people, more carry-over"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Tiap orang satu versi."
+  },
+  {
+   "id": "k14-lat-31",
+   "question": "You have only one app. What do you compare with?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "A target set after seeing the score",
+    "Another team's app score",
+    "Nothing",
+    "A target written before testing, or your earlier build"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Tulis di slot CHANGE sebelum tes."
+  },
+  {
+   "id": "k14-lat-32",
+   "question": "The biggest flaw a pilot usually finds is in…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "The task",
+    "The headset",
+    "The SUS formula",
+    "The consent line"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Tester melakukan persis yang tertulis di kartu."
+  },
+  {
+   "id": "k14-lat-33",
+   "question": "Task card \"Tap the green button\" is…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Perfect",
+    "Too vague",
+    "Too helpful: you measure reading",
+    "A consent line"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "\"Explore the app\" terlalu samar."
+  },
+  {
+   "id": "k14-lat-34",
+   "question": "A good task card is…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "\"Explore the app\"",
+    "A list of button names",
+    "A goal plus a done condition",
+    "A SUS item"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Tanpa nama tombol, menu path, warna."
+  },
+  {
+   "id": "k14-lat-35",
+   "question": "What may the moderator say? (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "\"Please continue with the card.\"",
+    "\"What are you thinking now?\"",
+    "\"Would you like to stop?\"",
+    "\"Try the green button.\""
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Selain itu diam."
+  },
+  {
+   "id": "k14-lat-36",
+   "question": "Ratings on a 1–5 scale should be reported as…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Median and range",
+    "A total only",
+    "Mean with two decimals",
+    "A percentage"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Data ordinal (Jerald Table 33.1)."
+  },
+  {
+   "id": "k14-lat-37",
+   "question": "With five testers, can you write \"users preferred our app\"?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Only with IPQ",
+    "No: write what happened and what it suggests",
+    "Yes, if the SUS is high",
+    "Yes, if all five agree"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Kesimpulan milik orang yang diuji."
+  },
+  {
+   "id": "k14-lat-38",
+   "question": "\"The most useful line in your report\" is…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "The consent line",
+    "The SUS average",
+    "The title",
+    "What failed"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "A study where everything worked was not looking."
+  },
+  {
+   "id": "k14-lat-39",
+   "question": "Translating an instrument into Bahasa Indonesia is not allowed.",
+   "origin": "latihan",
+   "type": "truefalse",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Salah. Boleh, tapi tulis sebagai limitation."
+  },
+  {
+   "id": "k14-lat-40",
+   "question": "The CHANGE slot of the Study Spec is written…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "By the testers",
+    "After the results",
+    "Before anyone tests",
+    "Only if SUS < 68"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Supaya angkanya tidak membujukmu."
+  }
+ ]
+}

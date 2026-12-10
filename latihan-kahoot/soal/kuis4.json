@@ -1,0 +1,1350 @@
+{
+ "id": "kuis4",
+ "title": "Kuis 4 · W09–W11 Tracking, scan & generated asset",
+ "timeLimit": 30,
+ "questions": [
+  {
+   "id": "k4-asli-01",
+   "type": "quiz",
+   "question": "A headset's cameras are covered for a moment. Which statement fits what the headset does?",
+   "options": [
+    "Position continues from the IMU; orientation freezes",
+    "Orientation continues from the IMU; position freezes",
+    "Both continue, because the IMU measures all six degrees of freedom",
+    "Both freeze, because the cameras supply all of the tracking"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "IMU (inertial sensor) mengukur kecepatan putar dan percepatan. IMU sangat bagus untuk orientation. Untuk mendapat position, percepatan harus dijumlahkan dua kali, jadi error-nya cepat menumpuk. Position butuh kamera yang melihat feature. Kamera ditutup: orientation tetap jalan, position membeku atau drift.",
+   "origin": "kahoot",
+   "classPct": 60.98,
+   "wrongWhy": "A (9 orang) kebalikannya. C salah karena IMU tidak bisa menjaga position. D salah karena saat demo di kelas, menoleh tetap memutar view."
+  },
+  {
+   "id": "k4-asli-02",
+   "type": "quiz",
+   "question": "In camera tracking and reconstruction, what does RANSAC do with the matched features?",
+   "options": [
+    "Finds extra features inside blurred or dark photos",
+    "Snaps the drifting path closed when you return to the start",
+    "Paints a texture on the finished mesh after reconstruction",
+    "Keeps the matches that agree on one camera motion"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "RANSAC mencoba banyak kemungkinan gerakan kamera secara acak, lalu memilih gerakan yang disetujui paling banyak match. Match yang tidak setuju dibuang. Jumlah match yang setuju menunjukkan seberapa kuat link-nya.",
+   "origin": "kahoot",
+   "classPct": 51.16,
+   "wrongWhy": "C (12 orang) adalah texturing, dan B adalah loop closing. Keduanya langkah lain di pipeline, bukan RANSAC."
+  },
+  {
+   "id": "k4-asli-03",
+   "type": "quiz",
+   "question": "You walk around a statue and end where you started. Which step removes the slowly growing drift?",
+   "options": [
+    "Recognising the start and closing the path",
+    "Raising the resolution of every photo",
+    "Dropping every blurred photo from the set",
+    "Running RANSAC once on the first two photos"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Drift adalah error kecil yang menumpuk saat kamera menjelajah. Error ini dikoreksi oleh loop closing: tracker mengenali tempat yang sudah pernah dilihat, lalu menarik seluruh map kembali ke bentuknya. Karena itu ada capture rule \"Loop\": selesai di tempat kamu mulai.",
+   "origin": "kahoot",
+   "classPct": 55.81,
+   "wrongWhy": "D (12 orang) salah. RANSAC hanya menyaring match antar dua foto dan tidak menghapus drift yang sudah menumpuk sepanjang jalan."
+  },
+  {
+   "id": "k4-asli-04",
+   "type": "quiz",
+   "question": "A team stands still and turns on the spot to take 40 photos. Which capture rule does this mainly break?",
+   "options": [
+    "Stillness: the camera must not move at all",
+    "Texture: the surface needs more pattern",
+    "Parallax: you must move, not only turn",
+    "Light: the room must stay evenly lit"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Berputar di tempat berarti semua foto diambil dari satu titik. Hasilnya seperti panorama (homography) dan tidak punya depth. Depth butuh parallax: titik yang sama dilihat dari dua tempat berbeda. Perbaikannya ada di slot PATH: berjalan mengelilingi objek.",
+   "origin": "kahoot",
+   "classPct": 78.57
+  },
+  {
+   "id": "k4-asli-05",
+   "type": "quiz",
+   "question": "Which subject would break both the headset tracker and your phone scan for the same reason?",
+   "options": [
+    "A patterned box on a desk with papers",
+    "A glossy white mug on a plain table",
+    "A brick wall in even daylight",
+    "A bookshelf with many different covers"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Mug putih mengkilap tidak punya feature, dan pantulannya ikut bergerak saat kamera bergerak, sehingga tracker dikasih feature palsu. Shiny lebih buruk daripada plain. Penyebab ini sama untuk headset tracker dan scan HP, karena keduanya memakai algoritma yang sama.",
+   "origin": "kahoot",
+   "classPct": 76.19
+  },
+  {
+   "id": "k4-asli-06",
+   "type": "quiz",
+   "question": "A scene must hold 90 Hz on a headset. About how long can the GPU take to draw each frame?",
+   "options": [
+    "8.3 ms",
+    "11.1 ms",
+    "13.9 ms",
+    "16.7 ms"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Waktu per frame =1000 ÷ refresh rate. 1000 ÷ 90 = 11,1 ms. Hafalkan: 72 Hz = 13,9 ms, 90 Hz = 11,1 ms, 120 Hz = 8,3 ms.",
+   "origin": "kahoot",
+   "classPct": 60.98,
+   "wrongWhy": "C (10 orang) adalah angka untuk 72 Hz, dan A untuk 120 Hz."
+  },
+  {
+   "id": "k4-asli-07",
+   "type": "quiz",
+   "question": "A raw scan of 1.2M triangles goes into a Quest 2 scene. By Meta's Unity targets, what is the problem?",
+   "options": [
+    "Nothing: Quest 2 allows 1.3M to 1.8M triangles",
+    "Only draw calls matter on Quest 2, not triangles",
+    "The scan is too small to be worth reducing at all",
+    "It alone exceeds the scene's 750k to 1M range"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Target Meta untuk busy scene di Quest 2 adalah 750k–1M triangle untuk seluruh scene. Satu scan 1,2 juta triangle saja sudah melewati batas itu, padahal belum ada environment, karakter, dan UI.",
+   "origin": "kahoot",
+   "classPct": 87.8
+  },
+  {
+   "id": "k4-asli-08",
+   "type": "quiz",
+   "question": "Half of a team's photos are dark because the room lights went off midway. Which Capture Plan slot needs repair?",
+   "options": [
+    "SUBJECT",
+    "PATH",
+    "CONDITIONS",
+    "CHECK"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "CONDITIONS mengatur cahaya, permukaan, dan cara memegang HP. Lampu mati di tengah capture adalah masalah cahaya.",
+   "origin": "kahoot",
+   "classPct": 85.37
+  },
+  {
+   "id": "k4-asli-09",
+   "type": "quiz",
+   "question": "What does a Gaussian splat store instead of a surface of triangles?",
+   "options": [
+    "A single image of the object from the front",
+    "Millions of soft coloured blobs",
+    "Only the list of camera poses and lens data",
+    "A signed distance to the nearest wall"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Gaussian splat adalah awan berisi jutaan blob lembut. Setiap blob punya position, size dan shape, transparansi, dan colour yang berubah sesuai arah pandang. Tidak ada surface triangle di dalamnya.",
+   "origin": "kahoot",
+   "classPct": 78.05
+  },
+  {
+   "id": "k4-asli-10",
+   "type": "quiz",
+   "question": "Where can a mesh or a splat be trusted most?",
+   "options": [
+    "Everywhere inside the box around the object",
+    "Anywhere the texture looks sharp",
+    "On the side facing the first photo only",
+    "Only where photos looked from"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Scan hanya bisa dipercaya di viewing region, yaitu daerah yang dilihat foto-fotomu. Di luar itu tool menebak, dan hasilnya bisa hole, floater, smear, atau skin.",
+   "origin": "kahoot",
+   "classPct": 40.48,
+   "wrongWhy": "C (12 orang) salah karena satu sisi yang dilihat foto pertama terlalu sempit. Semua foto ikut menyumbang. B salah karena texture yang tajam bisa saja skin (colour yang direntangkan ke tempat yang tidak pernah dilihat). A salah karena bounding box tidak menunjukkan apa yang benar-benar dilihat kamera."
+  },
+  {
+   "id": "k4-asli-11",
+   "type": "quiz",
+   "question": "A viewer flies behind a scanned object and finds a hole. What does Week 10 point to first?",
+   "options": [
+    "The camera never looked there: a PATH gap",
+    "The splat count was too low to draw it properly",
+    "The headset's refresh rate was too low for the view",
+    "The texture was compressed too much on export"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Hole di bagian belakang berarti kamera tidak pernah melihat ke sana. Itu gap di PATH. Prinsip W10: \"change the slot, not the tool\".",
+   "origin": "kahoot",
+   "classPct": 85.71
+  },
+  {
+   "id": "k4-asli-12",
+   "type": "quiz",
+   "question": "Your log must state a splat count. Where does a splat PLY file give you that number?",
+   "options": [
+    "In the file name the tool chose",
+    "In the list of camera poses and lenses",
+    "In the header line element vertex",
+    "In the texture size of the first photo"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "File PLY dibuka dengan header teks. Baris element vertex N menyebut jumlah elemen, dan di file splat satu vertex = satu splat. Catatan: detail format PLY ini tidak ada di halaman web, jadi dari kunci Kahoot.",
+   "origin": "kahoot",
+   "classPct": 72.09
+  },
+  {
+   "id": "k4-asli-13",
+   "type": "quiz",
+   "question": "Which subject is hardest for any scan made from photos?",
+   "options": [
+    "A woven wicker basket",
+    "A carved wooden box",
+    "A brick garden planter",
+    "A glass bottle"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Kaca transparan dan memantulkan cahaya, jadi tidak punya feature yang tetap. Ini kasus terburuk photogrammetry (lemah di shiny, see-through, plain, thin). Anyaman, ukiran, dan bata justru kaya feature.",
+   "origin": "kahoot",
+   "classPct": 95.24
+  },
+  {
+   "id": "k4-asli-14",
+   "type": "quiz",
+   "question": "A cleaned splat still shows a stranger's face in the background. What is the best step?",
+   "options": [
+    "Keep it: places outdoors are always public",
+    "Remove those splats and log the edit",
+    "Blur the face in the demo video only",
+    "Keep it and credit the stranger in the README"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Aturan kuliah: tidak boleh ada orang dan layar berisi data pribadi di scan (UU PDP). Wajah orang asing harus dihapus dari asset-nya (hapus splat-nya), lalu editan dicatat di provenance (hand edits).",
+   "origin": "kahoot",
+   "classPct": 73.81,
+   "wrongWhy": "C (10 orang) salah karena blur hanya di video. Asset-nya masih membawa wajah orang itu. A salah karena tempat publik tidak berarti wajah boleh disebar."
+  },
+  {
+   "id": "k4-asli-15",
+   "type": "quiz",
+   "question": "Your app needs the scanned room to take part in collisions with an avatar. Which output fits better?",
+   "options": [
+    "A splat, because it has far more points",
+    "A NeRF, because it has learned the whole room",
+    "A mesh, because it has an explicit surface",
+    "Either one, because both store a real surface"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Collision butuh surface. Mesh punya surface eksplisit. Splat hanya appearance, jadi tangan atau avatar bisa menembusnya.",
+   "origin": "kahoot",
+   "classPct": 72.5,
+   "wrongWhy": "B (6 orang) salah. Jumlah titik tidak membuat splat punya surface. D juga salah karena NeRF dan splat sama-sama tidak menyimpan surface."
+  },
+  {
+   "id": "k4-asli-16",
+   "type": "quiz",
+   "question": "Why did 3D Gaussian Splatting (Kerbl et al., 2023) matter for viewing scans?",
+   "options": [
+    "It renders radiance fields in real time",
+    "It removes the need for photos of the scene",
+    "It turns a scan into an exact CAD model",
+    "It guarantees correct sides nobody photographed"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Judul paper Kerbl dkk. (2023): 3D Gaussian splatting for real-time radiance field rendering. Sebelumnya NeRF bagus tapi lambat di-train dan lambat digambar. Splat digambar dengan cara sort dan blend sehingga real time.",
+   "origin": "kahoot",
+   "classPct": 56.1,
+   "wrongWhy": "B (5 orang) salah karena splat tetap butuh foto. D juga salah karena splat tetap menebak di sisi yang tidak difoto."
+  },
+  {
+   "id": "k4-asli-17",
+   "type": "quiz",
+   "question": "The back of the batik box was never photographed. What do the scan and a generated model show there?",
+   "options": [
+    "Holes in both, because neither was shown that side at all",
+    "The real back, copied exactly, by both of them",
+    "Scan: an invented back. Generator: a hole",
+    "Scan: a hole. Generator: an invented, confident back"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Scan jujur: sisi yang tidak difoto jadi hole. Generated model tidak pernah melihat sisi mana pun, jadi semua sisi ditebak. Hasilnya bagian belakang yang tampak yakin dengan pola yang sebenarnya tidak ada. \"Which one is lying?\"",
+   "origin": "kahoot",
+   "classPct": 81.4
+  },
+  {
+   "id": "k4-asli-18",
+   "type": "quiz",
+   "question": "A generated mesh looks wrong when your scene lights it from another side. What is the likely cause?",
+   "options": [
+    "Too few triangles in the mesh",
+    "Shadows painted into its texture",
+    "A missing licence line in the README",
+    "A refresh rate that is far too low"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Generated texture sering membawa cahaya dan bayangan yang sudah terlukis (baked lighting). Saat scene-mu menyinari dari arah lain, bayangan palsu itu terlihat salah.",
+   "origin": "kahoot",
+   "classPct": 92.68
+  },
+  {
+   "id": "k4-asli-19",
+   "type": "quiz",
+   "question": "Which input is allowed for image to 3D in Group Assignment 3?",
+   "options": [
+    "Your own photo of the object",
+    "A screenshot of a character from a popular game",
+    "A photo of a famous person found online",
+    "A product box with its brand logo"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Input image harus foto atau gambar milikmu sendiri, atau yang licence-nya bisa kamu tunjukkan. Karakter game, wajah orang terkenal, dan logo brand bukan milikmu.",
+   "origin": "kahoot",
+   "classPct": 97.56
+  },
+  {
+   "id": "k4-asli-20",
+   "type": "quiz",
+   "question": "A free plan gives your output a CC BY 4.0 licence. What must your team do?",
+   "options": [
+    "Pay the tool a fee for each download",
+    "Delete the asset once the demo is over",
+    "Credit the tool in the app or README",
+    "Nothing: CC BY means it is public domain"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "CC BY 4.0 artinya boleh dipakai, tapi wajib credit tool-nya di app atau README.",
+   "origin": "kahoot",
+   "classPct": 65.85,
+   "wrongWhy": "D (12 orang) salah. CC BY bukan public domain, karena \"BY\" berarti attribution."
+  },
+  {
+   "id": "k4-asli-21",
+   "type": "quiz",
+   "question": "A scan has 400,000 triangles and your share is 100,000. Which ratio do you set before opening the tool?",
+   "options": [
+    "0.1",
+    "0.25",
+    "0.4",
+    "4"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "ratio = share ÷ count = 100.000 ÷ 400.000 = 0,25. Tentukan ratio ini sebelum membuka tool.",
+   "origin": "kahoot",
+   "classPct": 80.49
+  },
+  {
+   "id": "k4-asli-22",
+   "type": "quiz",
+   "question": "A static scanned statue must fit the budget. Which step usually does the job?",
+   "options": [
+    "Decimation, then check the silhouette",
+    "Retopology of the whole mesh by hand",
+    "Generating a new statue from a prompt",
+    "Doubling the texture size to keep detail"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Untuk objek statis, decimation saja biasanya cukup (cepat, di Blender cukup Decimate modifier dengan ratio). Setelah itu cek silhouette dari empat look.",
+   "origin": "kahoot",
+   "classPct": 67.44,
+   "wrongWhy": "B (9 orang) salah. Retopology lambat dan hanya worth it kalau objeknya harus bend, animate, atau diedit."
+  },
+  {
+   "id": "k4-asli-23",
+   "type": "quiz",
+   "question": "A generated character must bend its arms and animate. What does it likely need beyond decimation?",
+   "options": [
+    "A much larger texture",
+    "More splats around the joints",
+    "Retopology: a cleaner surface",
+    "A higher refresh rate on the headset"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Karakter yang bergerak butuh retopology, yaitu surface baru yang bersih supaya deform dan texture-nya bagus. Decimation hanya mengurangi triangle dan edge-nya jadi berantakan.",
+   "origin": "kahoot",
+   "classPct": 74.42,
+   "wrongWhy": "B (8 orang) salah karena splat tidak bisa di-rig untuk animasi. Tidak ada surface yang bisa ditekuk."
+  },
+  {
+   "id": "k4-asli-24",
+   "type": "quiz",
+   "question": "You cut a texture from 4096 by 4096 to 2048 by 2048 pixels. How many pixels remain?",
+   "options": [
+    "The same number",
+    "Half",
+    "A quarter",
+    "A sixteenth"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Sisi jadi setengah, jadi jumlah pixel = ½ × ½ = ¼. Dari 16,8 juta menjadi 4,2 juta pixel. Kebalikannya: 4096×4096 punya 4× pixel 2048×2048.",
+   "origin": "kahoot",
+   "classPct": 51.22,
+   "wrongWhy": "B (18 orang) salah karena hanya menghitung satu sisi. Lebar dan tinggi sama-sama dibagi dua."
+  },
+  {
+   "id": "k4-asli-25",
+   "type": "quiz",
+   "question": "Which entries belong in the provenance row of a generated asset?",
+   "options": [
+    "The tool name, the date and a link to its home page",
+    "The final triangle count and the file size of the download",
+    "The full list of images the tool was trained on",
+    "Tool, exact input, attempts, licence and hand edits"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Provenance row untuk generated asset: tool dan versi, exact prompt atau input image, tanggal dan akun, jumlah attempt, licence dan credit, serta hand edits.",
+   "origin": "kahoot",
+   "classPct": 76.74
+  },
+  {
+   "id": "k4-lat-01",
+   "question": "How many numbers describe a camera pose?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "4",
+    "6",
+    "9",
+    "3"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Posisi x, y, z dan orientation yaw, pitch, roll = 6DoF."
+  },
+  {
+   "id": "k4-lat-02",
+   "question": "A camera \"lens\" in the course model is described by…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Yaw, pitch and roll",
+    "Focal length and image centre",
+    "Position and orientation",
+    "Frame rate and resolution"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Lens = intrinsic: focal length + image centre, yang menentukan field of view."
+  },
+  {
+   "id": "k4-lat-03",
+   "question": "Tracking goes from ___; rendering goes from ___.",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Pose to image; image to pose",
+    "Map to pose; pose to map",
+    "IMU to camera; camera to IMU",
+    "Image to pose; pose to image"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Tracking: \"kalau aku melihat ini, aku di mana?\" Rendering: kamera virtual menggambar dari pose."
+  },
+  {
+   "id": "k4-lat-04",
+   "question": "What does a camera tracker actually look for in an image?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Features: small distinctive patches",
+    "Whole objects like tables and chairs",
+    "The brightest pixel",
+    "Faces of people"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Tracker tidak mengenali objek. Ia mencari feature: sudut, titik, tepi huruf."
+  },
+  {
+   "id": "k4-lat-05",
+   "question": "Which detector is fast enough for phones?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "RANSAC",
+    "SIFT",
+    "SLAM",
+    "ORB"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Detector yang disebut: SIFT, SURF, ORB. ORB cukup cepat untuk HP. RANSAC dan SLAM bukan detector."
+  },
+  {
+   "id": "k4-lat-06",
+   "question": "Why is a shiny surface worse than a plain one for tracking?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "It has too many features",
+    "It makes the frame budget smaller",
+    "Reflections move when you move, giving lying features",
+    "It absorbs the IMU signal"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Shiny lebih buruk dari plain: pantulan ikut bergerak, jadi feature-nya palsu."
+  },
+  {
+   "id": "k4-lat-07",
+   "question": "Which surfaces are feature-rich? (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "Printed fabric",
+    "Wood grain",
+    "A white wall",
+    "A cluttered shelf"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "explanation": "Kain bermotif, serat kayu, tulisan, kerikil, rak berantakan = kaya feature. Tembok putih = miskin."
+  },
+  {
+   "id": "k4-lat-08",
+   "question": "The headset arrives in a new room with no map. What builds the map while locating itself?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "RANSAC",
+    "Reprojection",
+    "SLAM",
+    "Homography"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "SLAM = simultaneous localization and mapping. Map tumbuh saat kamera bergerak."
+  },
+  {
+   "id": "k4-lat-09",
+   "question": "A person walks past during capture. Why is that a problem?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "It lowers the refresh rate",
+    "Moving things give features that lie",
+    "People absorb light",
+    "It closes the loop too early"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Benda bergerak memberi feature palsu. Tracker harus mengabaikannya, kalau tidak map-nya rusak. Rule: Stillness."
+  },
+  {
+   "id": "k4-lat-10",
+   "question": "Why do IMUs drift in position within seconds?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Acceleration is added up twice, errors too",
+    "They run at 72 Hz",
+    "They need features",
+    "They only measure light"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Untuk posisi, percepatan diintegrasikan dua kali, dan error kecil ikut terjumlah."
+  },
+  {
+   "id": "k4-lat-11",
+   "question": "Why does a headset predict slightly ahead?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "To find more features",
+    "To save battery",
+    "So the image is ready when the head gets there",
+    "To close the loop"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Fuse IMU + kamera, lalu prediksi sedikit ke depan supaya gambar siap tepat waktu."
+  },
+  {
+   "id": "k4-lat-12",
+   "question": "A blank white wall at 30 cm makes a headset lose position, like covering its cameras.",
+   "origin": "latihan",
+   "type": "truefalse",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Benar. Tembok polos tidak punya feature, jadi hasilnya sama dengan kamera ditutup."
+  },
+  {
+   "id": "k4-lat-13",
+   "question": "Structure from motion recovers…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "A textured mesh directly",
+    "Where every photo was taken, plus a sparse point cloud",
+    "The splat colours",
+    "The frame budget"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "SfM: features, matching, poses, sparse cloud. Langkah pertama photogrammetry dan splatting."
+  },
+  {
+   "id": "k4-lat-14",
+   "question": "A photo whose pose cannot be found is…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Used to close the loop",
+    "Converted to a splat",
+    "Thrown away, leaving a hole where only it looked",
+    "Kept and stretched"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Foto tanpa pose dibuang. Bagian yang hanya dilihat foto itu jadi hole."
+  },
+  {
+   "id": "k4-lat-15",
+   "question": "Photos taken by turning on the spot fit together like a…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Gaussian splat",
+    "Mesh with texture",
+    "Panorama (one homography), with no depth",
+    "Closed loop"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Satu viewpoint = homography, tidak ada parallax, tidak ada depth."
+  },
+  {
+   "id": "k4-lat-16",
+   "question": "Which Capture Plan slot fixes \"turned, not moved\"?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "CHECK",
+    "CONDITIONS",
+    "SUBJECT",
+    "PATH"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "PATH: walk around ___ at about ___ cm."
+  },
+  {
+   "id": "k4-lat-17",
+   "question": "Which slot fixes ghosts from a person walking past?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "SUBJECT",
+    "CONDITIONS",
+    "CHECK",
+    "PATH"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Stillness diperbaiki di SUBJECT: apa yang masuk dan apa yang tidak boleh ada di foto."
+  },
+  {
+   "id": "k4-lat-18",
+   "question": "Which slot fixes blurred photos?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "CONDITIONS",
+    "CHECK",
+    "PATH",
+    "SUBJECT"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Light dan Texture diperbaiki di CONDITIONS (cahaya, permukaan, cara memegang HP)."
+  },
+  {
+   "id": "k4-lat-19",
+   "question": "The Loop rule is fixed in which slots?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "CONDITIONS only",
+    "SUBJECT and CONDITIONS",
+    "PATH and CHECK",
+    "SUBJECT only"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Loop: PATH (kembali ke awal) dan CHECK (cek foto terakhir sama dengan yang pertama)."
+  },
+  {
+   "id": "k4-lat-20",
+   "question": "What does the CHECK slot answer?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Where to start walking",
+    "Which object to scan",
+    "How the Capturer knows the set is complete",
+    "What light to use"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "CHECK mencegah foto blur yang tidak ketahuan."
+  },
+  {
+   "id": "k4-lat-21",
+   "question": "Tracker's Eye verdict when one or two links are weak:",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Lost",
+    "Broke",
+    "Held",
+    "Bent"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Held = tidak ada flag. Bent = 1–2 weak link atau foto ditandai. Broke = broken link, 3 weak, mostly turning, loop terbuka."
+  },
+  {
+   "id": "k4-lat-22",
+   "question": "Tracker's Eye verdict with three weak links:",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Broke",
+    "Bent",
+    "Held",
+    "Fine"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Tiga weak link atau lebih = broke."
+  },
+  {
+   "id": "k4-lat-23",
+   "question": "Tracker's Eye uploads your photos to a server to check them.",
+   "origin": "latihan",
+   "type": "truefalse",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Salah. Semua jalan lokal di HP, tidak ada yang di-upload."
+  },
+  {
+   "id": "k4-lat-24",
+   "question": "A set that HOLDS in Tracker's Eye…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Has a closed loop by definition only",
+    "Can still fail in a real tool",
+    "Needs no full capture",
+    "Will certainly reconstruct"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Tool ini hanya mengecek langkah pertama. Held belum jaminan, tapi broke hampir pasti gagal."
+  },
+  {
+   "id": "k4-lat-25",
+   "question": "How many photos for the full capture before Week 10?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "24 to 40",
+    "500+",
+    "10 to 20",
+    "60 to 150"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "24–40 untuk dicek di Tracker's Eye di kelas. Full capture: 60–150 foto."
+  },
+  {
+   "id": "k4-lat-26",
+   "question": "Rendering draws the scene how many times per frame on a headset?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Four times",
+    "Twice, once per eye",
+    "Once",
+    "It depends on the IMU"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Dua kamera virtual sekitar 6 cm terpisah, satu per mata."
+  },
+  {
+   "id": "k4-lat-27",
+   "question": "Time per frame at 72 Hz?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "13.9 ms",
+    "16.7 ms",
+    "11.1 ms",
+    "8.3 ms"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "1000 ÷ 72 = 13,9 ms."
+  },
+  {
+   "id": "k4-lat-28",
+   "question": "Meta: interactive apps must reach at least…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "90 FPS",
+    "72 FPS",
+    "120 FPS",
+    "60 FPS"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Minimal 72 FPS."
+  },
+  {
+   "id": "k4-lat-29",
+   "question": "Recommended motion-to-photon latency for headsets?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Below 500 ms",
+    "Exactly 13.9 ms",
+    "Below 5 s",
+    "Below 50 ms"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Doerner: < 50 ms. Abrash: di atas sekitar 20 ms terasa tidak nyata."
+  },
+  {
+   "id": "k4-lat-30",
+   "question": "What can reprojection NOT hide?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "A small head turn",
+    "A scene that is simply too heavy to draw",
+    "Prediction error",
+    "Part of the latency"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Reprojection menggeser gambar terakhir, tapi scene yang terlalu berat tetap stutter."
+  },
+  {
+   "id": "k4-lat-31",
+   "question": "What fills the frame budget? (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "Triangles or splats",
+    "Draw calls",
+    "Texture memory",
+    "Overdraw"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "Keempatnya."
+  },
+  {
+   "id": "k4-lat-32",
+   "question": "Quest 3 busy-scene draw-call target?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "20 to 50",
+    "1000+",
+    "80 to 200",
+    "200 to 300"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Quest 2: 80–200. Quest 3: 200–300."
+  },
+  {
+   "id": "k4-lat-33",
+   "question": "\"Do not draw what cannot be seen\" is called…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Retopology",
+    "Culling",
+    "Level of detail",
+    "Overdraw"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Culling. LOD = triangle lebih sedikit untuk benda jauh."
+  },
+  {
+   "id": "k4-lat-34",
+   "question": "A radiance field stores…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Only camera poses",
+    "A signed distance",
+    "A surface of triangles",
+    "How much light leaves each place in each direction"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Radiance field bukan surface."
+  },
+  {
+   "id": "k4-lat-35",
+   "question": "Why can a NeRF not run on a headset?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Slow to train and slow to draw",
+    "It has no colour",
+    "It has too few triangles",
+    "It needs eye tracking"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "NeRF bagus (shine, soft edge) tapi lambat."
+  },
+  {
+   "id": "k4-lat-36",
+   "question": "How is a Gaussian splat drawn fast?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "By culling every blob",
+    "By decimation",
+    "By ray marching a network",
+    "By sorting and blending the blobs"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "GPU men-sort dan mem-blend blob, cukup cepat untuk real time."
+  },
+  {
+   "id": "k4-lat-37",
+   "question": "What does each splat blob have? (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "Position",
+    "Size and shape",
+    "Transparency",
+    "A triangle index"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Plus colour yang berubah sesuai arah pandang. Tidak ada triangle."
+  },
+  {
+   "id": "k4-lat-38",
+   "question": "Photogrammetry is weak on…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Hard edges",
+    "Matte, solid, textured",
+    "Shiny, see-through, plain and thin",
+    "Wood and brick"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Gagal di tempat matching gagal."
+  },
+  {
+   "id": "k4-lat-39",
+   "question": "\"Colour stretched over a place nobody saw\" is a…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Hole",
+    "Splat",
+    "Floater",
+    "Skin"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Gap = kamera tidak pernah melihat. Skin = colour ditebak (Jerald §21.6)."
+  },
+  {
+   "id": "k4-lat-40",
+   "question": "A splat cannot do…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Soft edges",
+    "Collision, relighting, exact edges",
+    "Shine and fuzz",
+    "View-dependent colour"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Splat = appearance, tidak ada surface."
+  },
+  {
+   "id": "k4-lat-41",
+   "question": "Best combination for something that must shine AND be picked up?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "A mesh with 4096 texture only",
+    "A splat to look at plus a rough mesh to collide with",
+    "A NeRF only",
+    "A splat only"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Neither is better. Keduanya bisa digabung."
+  },
+  {
+   "id": "k4-lat-42",
+   "question": "Which are the four looks into a scan? (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "Along your path",
+    "Off your path",
+    "Behind or under",
+    "Very close"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "Keempatnya. Di luar viewing region tool menebak."
+  },
+  {
+   "id": "k4-lat-43",
+   "question": "Your scan has a defect. What does Week 10 say to change?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "The tool, not the slot",
+    "The slot, not the tool",
+    "Nothing",
+    "The headset"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Setiap defect punya penyebab di Capture Plan."
+  },
+  {
+   "id": "k4-lat-44",
+   "question": "Why measure one real length of your object?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "To close the loop",
+    "To count triangles",
+    "A photo scan has no real size",
+    "To pick a licence"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Supaya di W11 ukurannya benar di app."
+  },
+  {
+   "id": "k4-lat-45",
+   "question": "Which is NOT a reason to generate instead of scan?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "The object is matte and easy to photograph",
+    "It is too big or dangerous to walk around",
+    "It belongs to somebody else",
+    "It does not exist yet"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Benda matte yang mudah difoto lebih baik di-scan."
+  },
+  {
+   "id": "k4-lat-46",
+   "question": "Early research that asked an image model again and again whether each view looked right:",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Hunyuan3D 2.0 (2025)",
+    "DreamFusion (2022)",
+    "nvBench (2021)",
+    "NeRF (2020)"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "DreamFusion 2022. Hunyuan3D 2.0 (Tencent 2025) dua tahap: shape lalu texture."
+  },
+  {
+   "id": "k4-lat-47",
+   "question": "Many current generators work in two stages:",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Splat first, then mesh",
+    "Texture first, then shape",
+    "Shape first, then texture",
+    "Decimate first, then retopology"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Contoh Hunyuan3D 2.0."
+  },
+  {
+   "id": "k4-lat-48",
+   "question": "Typical problems of a raw generated mesh (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "Too dense",
+    "Lighting painted into the texture",
+    "No real size",
+    "Exact real-world scale"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Plus part yang menyatu dan teks kecil jadi noise."
+  },
+  {
+   "id": "k4-lat-49",
+   "question": "A real person's face in a generated asset needs…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "A higher resolution",
+    "Only a CC BY credit",
+    "Their written consent, even if photos are online",
+    "Nothing if the photo is public"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Consent tertulis."
+  },
+  {
+   "id": "k4-lat-50",
+   "question": "Team X: valve 620,000 triangles, share 130,000. Ratio?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "4.8",
+    "0.5",
+    "0.13",
+    "About 0.21"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "130.000 ÷ 620.000 ≈ 0,21. Mereka pilih 0,2 → sekitar 124.000."
+  },
+  {
+   "id": "k4-lat-51",
+   "question": "\"A number you did not read after reducing…\"",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "…is fine",
+    "…is not evidence",
+    "…is a ratio",
+    "…is a share"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Count again setelah reduce."
+  },
+  {
+   "id": "k4-lat-52",
+   "question": "After decimation or retopology, check the silhouette from…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "The front only",
+    "All four looks",
+    "The texture",
+    "The PLY header"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Outline yang pertama dilihat mata."
+  },
+  {
+   "id": "k4-lat-53",
+   "question": "For a splat over budget, what comes first?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Retopology",
+    "Raising the refresh rate",
+    "Crop, then reduce the splat count",
+    "Doubling the texture"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Crop dulu, lalu kurangi splat count sesuai share."
+  },
+  {
+   "id": "k4-lat-54",
+   "question": "Why can a generated model with many parts be costly?",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Parts break CC BY",
+    "Each part with its own material can be a draw call",
+    "Parts add real size",
+    "Parts reduce overdraw"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Banyak part = banyak draw call."
+  },
+  {
+   "id": "k4-lat-55",
+   "question": "\"We reduced ___ from ___ to ___ by ___. We lost ___.\" This sentence is…",
+   "origin": "latihan",
+   "type": "quiz",
+   "options": [
+    "Optional",
+    "Only for splats",
+    "Part of the work, not an apology",
+    "Written before capture"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Setiap reduction ada yang hilang: ulir pipa, kilap chrome, label."
+  },
+  {
+   "id": "k4-lat-56",
+   "question": "Group Assignment 3 requires (select all)",
+   "origin": "latihan",
+   "type": "multi",
+   "options": [
+    "One asset from your own phone capture",
+    "One generated asset",
+    "A provenance row for each",
+    "A NeRF running on the headset"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Plus count sebelum/sesudah, frame rate terukur, screenshot dari headset. Tidak ada NeRF."
+  }
+ ]
+}

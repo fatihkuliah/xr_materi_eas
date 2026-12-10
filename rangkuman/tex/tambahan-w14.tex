@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage{gaya}
+\begin{document}
+\judul{Tambahan W14}{Says who? Evaluasi XR}{materi W14 · belum ada kuis}
+
+\begin{inti}
+Setiap produk XR datang dengan angka (``rated 4.3'', ``30\% faster'', ``SUS 85''). Sebelum percaya, tanya empat hal: \textbf{who} yang diuji, \textbf{task} apa, \textbf{measure} pakai instrumen apa dan kapan, dan \textbf{compared with} apa. Pilih instrumen sesuai pertanyaanmu, hitung skornya dengan benar, amati juga apa yang user lakukan, lalu ambil kesimpulan hanya tentang orang yang benar-benar kamu uji.
+\end{inti}
+
+Materi ini belum keluar di kuis (Quiz 5 di W14 menguji W12--13), tapi kemungkinan masuk EAS.
+
+\section{Empat drawer sebelum percaya}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X}
+\toprule
+WHO & siapa yang diuji, apakah mereka calon pengguna sebenarnya, berapa orang? \\
+TASK & apa yang benar-benar mereka kerjakan, dan berapa lama? \\
+MEASURE & instrumen apa, dan kapan diberikan? \\
+COMPARED WITH & dibandingkan dengan apa: metode lama, tanpa perlakuan, atau target yang ditulis sebelumnya? ``A number on its own has nothing to stand next to.'' \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Tiga klaim fiktif di kelas, masing-masing menyembunyikan gap:
+\begin{itemize}
+  \item \textbf{``Residents rated it 4.3 out of 5''} (VR suturing trainer). Rated on what? Satu pertanyaan buatan sendiri, bukan presence questionnaire. Rated by whom? Teman sekelas developer, bukan residen. Compared with what? Tidak ada.
+  \item \textbf{``30\% faster with our AR guide''}. Operator mengerjakan kondisi AR \emph{kedua}, setelah sudah latihan sekali. Sebagian dari 30\% itu bisa jadi efek latihan.
+  \item \textbf{``No one got sick and SUS was 85''} (AI tour guide). Lima tester, duduk, dua menit. Sickness ditanyakan \emph{sebelum} sesi saja.
+\end{itemize}
+``None of these numbers is necessarily false. They just cannot be checked.''
+
+\section{Tiga kasus nyata}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X X}
+\toprule
+ & Medicine: fear of flying & Manufacturing: Boeing & AI in the loop: robot arm \\
+\midrule
+Sumber & Rothbaum dkk. (2000), via Hale \& Stanney & Marr (2021), buku bisnis & Biswas (2026) \\
+WHO & orang yang takut terbang & tidak disebut & \textbf{13} participant, dua grup (SSMI) \\
+TASK & \textbf{penerbangan pulang-pergi sungguhan} setelah terapi & tidak disebut (wiring pesawat) & pick-and-drop, dua kali \\
+MEASURE & kuesioner, kecemasan saat terbang, \emph{apakah orang itu terbang} & 90\% first-time quality, 30\% waktu lebih cepat, tanpa cara ukur & completion time, jarak telapak tangan ke robot \\
+COMPARED WITH & virtual airplane vs real airport vs \textbf{wait-list} & tidak disebut & attempt 1 vs 2, lalu tiga interface \\
+Hasil & kedua terapi mengalahkan wait-list. Wait-list: hanya 1 dari 15 yang terbang. Follow-up 6 bulan: \textbf{93\%} yang diterapi sudah terbang & mungkin benar, tapi \textbf{cari sumber aslinya} sebelum dipakai & waktu maksimal 3,4 $\to$ 2,6 menit. Jarak rata-rata 25 cm, \textbf{tidak pernah di bawah 13 cm} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{jebakan}[Familiarity bisa memenangkan lomba]
+Di studi kedua robot arm, tiga AR interface dibandingkan: video see-through (28,45 s), video pass-through (40,31 s), dan optical see-through (37,97 s). Video see-through paling cepat, \textbf{tapi user sudah mengenalnya dari pilot study}. ``Order and familiarity can look like a better design.''
+\end{jebakan}
+
+Kasus B (rover yang dikendalikan language model): single-turn, layar mengecek balasan setiap 2 detik. Chapter-nya hanya menjelaskan cara kerjanya, \textbf{tidak melaporkan user study}.
+
+\section{Pilih instrumen dari pertanyaanmu}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l l X}
+\toprule
+Pertanyaan & Instrumen & Kapan dipakai \\
+\midrule
+Bisa dipakai? (usability) & \textbf{SUS} & kalau pertanyaannya soal kemudahan pakai \\
+Merasa benar-benar ada di sana? (presence) & \textbf{IPQ} & \textbf{hanya} kalau presence bagian dari klaimmu (training, terapi, heritage) \\
+Bikin sakit? (cybersickness) & \textbf{SSQ} & \textbf{setiap studi headset} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Kebanyakan tim butuh SSQ ditambah salah satu dari dua lainnya. \textbf{Watch as well as ask}: catat completion (yes, with help, no), waktu, di mana user macet, dan apa yang mereka katakan. Kuesioner memberi tahu bagaimana rasanya, sedangkan mengamati memberi tahu di mana app-nya rusak.
+
+\subsection{SUS (System Usability Scale)}
+\begin{itemize}
+  \item 10 pernyataan, dijawab 1 (strongly disagree) sampai 5 (strongly agree). Item ganjil positif, item genap negatif.
+  \item Skor: item ganjil $=$ jawaban $-1$, item genap $=$ $5 -$ jawaban. Jumlahkan kesepuluhnya, lalu $\times 2{,}5$. Hasilnya 0--100.
+  \item \textbf{Bukan persen.} Contoh: semua dijawab 3 menghasilkan $(5\times2 + 5\times2)\times2{,}5 = 50$.
+  \item SUS menunjukkan seberapa usable app-nya terasa, tapi \textbf{tidak menunjukkan bagian mana yang gagal}. Alasannya didapat dari mengamati.
+\end{itemize}
+
+\begin{jebakan}[Beda slide dan web]
+Slide 14a menulis SUS ``0 to 100\%'' dan ``about 68 is the commonly cited average''. Halaman web menegaskan SUS \textbf{bukan persen}, dan angka 68 tidak disebut di web. Ikuti web.
+\end{jebakan}
+
+\subsection{IPQ (igroup Presence Questionnaire)}
+\begin{itemize}
+  \item \textbf{14 item}, skala 7 poin dari $-3$ sampai $+3$ (Schubert, Friedmann \& Regenbrecht 2001).
+  \item Empat bagian, dilaporkan \textbf{masing-masing}, tidak digabung jadi satu angka: general presence (1 item), spatial presence (5 item), involvement (4 item), experienced realism (4 item).
+  \item Tiga \istilah{reversed item} dibalik dulu sebelum dihitung: \textbf{SP2, INV3, REAL1}. Lalu ambil mean tiap bagian.
+\end{itemize}
+
+\subsection{SSQ (Simulator Sickness Questionnaire)}
+\begin{itemize}
+  \item \textbf{16 gejala}, tiap gejala dinilai none, slight, moderate, severe (0--3) (Kennedy dkk. 1993).
+  \item Tiga raw sum: Nausea (N), Oculomotor (O), Disorientation (D). Bobot subscale \textbf{9,54}, \textbf{7,58}, \textbf{13,92} (urutan N, O, D). Total severity $= (N + O + D) \times \mathbf{3{,}74}$.
+  \item \textbf{Timing}: sebelum headset, tanyakan satu hal saja: ``Are you in your usual state of health?'' Yang tidak sehat tidak ikut tes. SSQ diberikan \textbf{sesudah} headset. Kalau SSQ juga diberikan sebelum sesi, orang jadi mencari-cari gejala (priming) dan melaporkan sakit lebih banyak.
+  \item Keselamatan: duduk, atau berdiri di area kosong dengan spotter. Berhenti di tanda pertama pusing atau mual. Istirahat sebelum pulang.
+  \item Laporkan total dan bagian yang paling dominan.
+\end{itemize}
+
+\section{Mendesain studi}
+
+\subsection{Orang yang sama atau berbeda?}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X}
+\toprule
+ & Within subjects (semua mencoba A dan B) & Between subjects (tiap orang satu versi) \\
+\midrule
+Plus & butuh lebih sedikit orang & tidak ada carry-over \\
+Minus & \istilah{carry-over}: belajar, lelah, sakit terbawa ke versi berikutnya & butuh lebih banyak orang \\
+Perbaikan & \istilah{counterbalance}: separuh mulai dari A, separuh dari B & -- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Kalau hanya punya satu app: bandingkan dengan \textbf{target yang ditulis sebelum tes} (slot CHANGE), atau dengan build-mu sendiri yang lebih lama. Jangan menetapkan target setelah melihat skornya.
+
+\subsection{Pilot dulu, dan tulis task untuk orang asing}
+Studi lengkap dengan user sungguhan itu mahal, jadi jalankan \istilah{pilot study} dulu: tes kecil untuk menemukan kesalahan studimu selagi masih murah diperbaiki. Kesalahan terbesar biasanya ada di task, karena tester akan melakukan \textbf{persis} apa yang tertulis di kartunya.
+\begin{itemize}
+  \item Terlalu samar: ``Explore the app''. Tester berkeliling dan kamu tidak belajar apa-apa.
+  \item Terlalu membantu: ``Tap the green button''. Kamu mengukur kemampuan membaca, bukan app-nya.
+  \item Yang benar: \textbf{goal} $+$ \textbf{done when}. Tanpa nama tombol, menu path, atau warna yang membocorkan jawaban.
+\end{itemize}
+Selama sesi, moderator diam dan hanya boleh bilang: ``Please continue with the card.'', ``What are you thinking now?'', ``Would you like to stop?'' Consent line dibacakan: ``You can stop at any time, for any reason, and that is fine.''
+
+\subsection{Laporkan hanya yang bisa ditunjukkan}
+\begin{itemize}
+  \item Rating 1--5 (atau $-3$ sampai $+3$) adalah data \textbf{ordinal}: urutannya bermakna, tapi jarak antar-jawaban tidak sama. Laporkan \textbf{median dan range}, bukan mean dengan dua desimal (Jerald, Table 33.1).
+  \item SUS: skor tiap tester dan median-nya. SSQ: total severity dan bagian yang dominan. Observasi: completion dan waktu per task, ditambah dua kutipan.
+  \item Dengan sedikit tester, \textbf{jangan tulis ``users preferred''}. Tulis apa yang terjadi dan apa yang diisyaratkannya.
+  \item Kesimpulan hanya berlaku untuk orang yang diuji. Dua teman sekelas bukan real user-mu.
+  \item \textbf{Say what failed.} Itu baris paling berguna di laporan. ``A study where everything worked was not looking.''
+  \item Menerjemahkan instrumen ke Bahasa Indonesia boleh, tapi tulis sebagai limitation.
+\end{itemize}
+Frame: ``Our \_\_ score was \_\_ out of \_\_ from \_\_ testers, which suggests \_\_, but with \_\_ testers we cannot claim \_\_.''
+
+\section{Study Spec}
+Empat drawer diisi sebelum ada yang dites: WHO (real users, berapa, di mana, oleh siapa), TASK (goal $+$ done when), MEASURE (instrumen, karena pertanyaannya apa, kapan diberikan, apa lagi yang dicatat), dan \textbf{CHANGE}: ``If \_\_, we will change \_\_ before Week 16.'' Hasil yang membuatmu mengubah app ditulis \emph{sebelum} tes, supaya angkanya tidak bisa membujukmu. Pilot ke dua teman dari tim lain, lalu jalankan dengan real users sebelum W15 (rehearsal). \texttt{W14-evaluation.md} berisi Study Spec, Task Card final, Pilot Log, dan link FigJam.
+
+\section{Ringkas}
+\begin{itemize}
+  \item Empat pertanyaan: who, task, measure, compared with.
+  \item Rothbaum: real flight sebagai tes, wait-list sebagai pembanding, 93\% terbang. Boeing: 90\% dan 30\% tanpa detail cara ukur, jadi cari sumber asli. Robot arm: 13 orang, $\ge$13 cm, familiarity bias.
+  \item SUS: 10 item, ganjil $-1$, genap $5-$, $\times2{,}5$, 0--100, bukan persen. IPQ: 14 item, $-3..+3$, 4 bagian, SP2/INV3/REAL1 dibalik. SSQ: 16 gejala 0--3, sesudah headset, N/O/D 9,54/7,58/13,92, total $\times3{,}74$.
+  \item Within: lebih sedikit orang tapi ada carry-over, jadi counterbalance. Between: tanpa carry-over tapi butuh lebih banyak orang.
+  \item Pilot dulu. Task $=$ goal $+$ done when. Rating ordinal, jadi pakai median dan range.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage{gaya}
+\begin{document}
+\judul{Kuis 5}{Performance dan audio}{materi W12--W13 · Same build, two headsets · Heard as}
+
+\begin{inti}
+Render budget adalah janji: \textbf{waktu per frame pada satu refresh rate, untuk satu chipset}. Janji ini baru terbukti kalau diukur \textbf{di headset}, di \textbf{worst view}. Di W13, telinga menentukan arah suara dari tiga cue yang harus disediakan app. Speech recognition menulis apa yang kamu \emph{katakan}, bukan yang kamu \emph{maksud}, jadi karakter harus langsung menunjukkan bahwa ia mendengar dan mengecek dulu sebelum menjalankan aksi yang mahal.
+\end{inti}
+
+Urutan file ini: (1) frame time dan dua kelas headset, (2) mengukur di headset, (3) CPU atau GPU bound, (4) worst view, (5) empat lever, (6) split dan cloud rendering, (7) laporan yang jujur, (8) tiga cue telinga dan HRTF, (9) suara yang mudah dicari, (10) world-locked, head-locked, ambisonic, (11) voice loop dan turn budget, (12) Voice Spec. Kuis 5 rata-ratanya 65,1\%. Semua 25 soal ada di akhir.
+
+\section{W12: janji yang dibuat sebelum diukur}
+
+Di W09 tim menulis Budget Line. Di W10--11 asset di-capture, di-generate, dan dikurangi. Di W12 build dibawa ke headset sungguhan. ``A budget that is never measured is a guess.''
+
+\begin{center}
+\begin{tabular}{>{\bfseries\sffamily}l c c c}
+\toprule
+Refresh rate & 72 Hz & 90 Hz & 120 Hz \\
+Frame time & \textbf{13,9 ms} & \textbf{11,1 ms} & \textbf{8,3 ms} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Semua isi scene harus digambar dalam waktu itu, \textbf{dua kali per frame} (sekali per mata). Refresh rate naik berarti frame time turun.
+
+\subsection{Dua kelas headset di lab}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X}
+\toprule
+ & Low end (XR2 Gen 1) & Newer (XR2 Gen 2) \\
+\midrule
+Headset & \textbf{Quest 2, Pico 4} & \textbf{Quest 3, Pico 4 Ultra} \\
+Triangles & 750k -- 1M & 1,3M -- 1,8M \\
+Draw calls & 80 -- 200 & 200 -- 300 \\
+Frame rate & \multicolumn{2}{l}{minimal 72 FPS untuk keduanya} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Angka Pico adalah \emph{working assumption} (disamakan dengan Quest sekelas sampai diukur). Scene yang sama bisa muat di Quest 3 tapi tidak di Quest 2. \textbf{Low end adalah janji yang lebih sulit}, makanya Group Assignment 4 mewajibkan satu headset low end.
+
+\section{Ukur di headset, bukan di laptop}
+
+Laptop punya chip dan layar yang berbeda, dan \textbf{tidak punya headset compositor}. FPS di laptop hanya menunjukkan build-nya \emph{jalan}, bukan budget-nya \emph{terpenuhi}.
+
+\begin{itemize}
+  \item Quest: \istilah{OVR Metrics Tool}, berupa performance HUD (grafik di atas app yang sedang berjalan) dan report dengan file CSV.
+  \item Pico: \istilah{Pico Metrics Tool}. Di Pico, \textbf{kunci level CPU dan GPU} sebelum mengukur supaya hasil run bisa dibandingkan.
+  \item \textbf{Install tool-nya dulu}, baru jalankan app. Kalau di-install saat app berjalan, sistem menutup app-nya.
+\end{itemize}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X}
+\toprule
+Average FPS & frame per detik. App yang baik menargetkan refresh rate. \\
+App GPU time & berapa lama GPU butuh untuk satu frame (ms). Bandingkan dengan budget. \\
+CPU use & seberapa sibuk CPU. \\
+Stale frames & frame yang ditampilkan lagi karena app terlambat. Beberapa berturut-turut terasa sebagai stutter. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{CPU atau GPU bound?}
+
+Bandingkan App GPU time dengan frame budget, karena perbaikannya berbeda.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X}
+\toprule
+Di 72 Hz, FPS $<$ 72 dan\ldots & Artinya & Perbaikan \\
+\midrule
+App GPU time $>$ 13,9 ms & \textbf{GPU bound} & kurangi pixel, buat asset lebih ringan \\
+App GPU time $<$ 13,9 ms & \textbf{CPU bound} & kurangi jumlah objek dan draw call \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Aturan yang sama dipakai di 90 Hz (11,1 ms) dan 120 Hz (8,3 ms).
+
+\section{Worst view}
+
+\textbf{Aturan kuliah: budget terpenuhi hanya kalau worst view mempertahankan refresh rate.} Rata-rata di view yang tenang tidak dihitung, karena pemain justru menoleh ke bagian scene yang paling ramai.
+
+Test path 60 detik, sama persis di setiap headset:
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+  \node[kotak] (a) {Hold 1 (20 s)\\start view};
+  \node[kotakbiru,fill=biru,text=white,right=of a] (b) {Hold 2 (20 s)\\\textbf{worst view}};
+  \node[kotak,right=of b] (c) {Hold 3 (20 s)\\asset close up};
+  \draw[panah] (a) -- (b); \draw[panah] (b) -- (c);
+\end{tikzpicture}
+\end{center}
+Run A: build apa adanya. Lalu ubah \textbf{satu} hal, dan Run B: jalan lagi di path yang sama.
+
+\section{Membeli kembali frame time}
+
+\subsection{Foveated rendering}
+Mata hanya melihat detail halus di bagian tengah pandangan. Foveated rendering menggambar bagian tengah dengan tajam dan pinggirnya dengan resolusi lebih rendah, jadi kerja GPU berkurang.
+\begin{itemize}
+  \item \textbf{Eye-tracked}: zona tajam mengikuti arah pandang. \textbf{Tidak ada headset lab yang punya eye tracking.}
+  \item \textbf{Fixed foveation}: zona tajam tetap di tengah tiap lensa. Ini yang dipakai di lab.
+  \item Cara set: Unity (Meta) lewat setting foveation level, Pico SDK lewat foveation level call, WebXR di Quest Browser lewat request saat session dimulai atau properti layer \texttt{fixedFoveation} dari 0 sampai 1 (experimental).
+  \item Harganya: pinggir jadi kasar. Teks dan detail kontras tinggi di pinggir yang pertama terlihat rusak, jadi cek label asset-mu.
+\end{itemize}
+
+\subsection{Empat lever, satu per satu}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X}
+\toprule
+1. Asset & triangle atau splat lebih sedikit (W11), texture lebih kecil. \\
+2. Foveation level & foveation lebih kuat berarti pinggir lebih kasar. \\
+3. Resolution scale & pixel per mata lebih sedikit. \\
+4. Refresh rate & rate \textbf{lebih rendah} memberi waktu lebih per frame (72 Hz 13,9 ms vs 90 Hz 11,1 ms). Harus rate yang didukung headset, dan disebut di budget. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Rutinnya: ubah satu lever, jalankan path lagi, catat angka sebelum dan sesudah. Ubah satu per satu supaya tahu lever mana yang berhasil.
+
+\begin{jebakan}[Jebakan soal]
+``Higher refresh rate'' \textbf{tidak} menghemat waktu. Refresh rate lebih tinggi justru membuat frame time lebih pendek. Di Kahoot, hanya 29\% yang benar di soal ini.
+\end{jebakan}
+
+\section{Split dan cloud rendering}
+\begin{itemize}
+  \item \istilah{Cloud rendering}: server menggambar \textbf{seluruh frame} lalu men-stream-nya ke headset.
+  \item \istilah{Split rendering}: pekerjaannya \textbf{dibagi} antara server dan headset.
+  \item Alurnya: headset mengirim pose, server menggambar, frame dikirim balik lalu ditampilkan. Ini menghemat chip headset tapi menambah \textbf{latency} (Doerner: $<$50 ms, Abrash: 20 ms).
+  \item Tiga pertanyaan untuk desain apa pun: \emph{What is sent? What comes back? What does the user see when the network drops?} (fallback frame digambar lokal).
+  \item Hanya konsep. Tidak ada lab exercise.
+\end{itemize}
+
+\section{Laporan yang jujur}
+
+Contoh Team X (fiktif), 72 Hz, worst view:
+\begin{center}
+\begin{tabular}{>{\bfseries\sffamily}l c c l}
+\toprule
+Headset & FPS & App GPU time & Hasil \\
+\midrule
+Quest 3 & 72 & 9,8 ms & met \\
+Quest 2 & 58 & 15,6 ms & not met, GPU bound \\
+Quest 2, foveation dinaikkan & 70 & 14,3 ms & masih not met, label di pinggir susah dibaca \\
+\bottomrule
+\end{tabular}
+\end{center}
+Sentence frame: ``On \_\_ we measured \_\_ against a budget of \_\_, so the budget was met / not met. The difference to \_\_ is because \_\_.''
+
+\begin{itemize}
+  \item \textbf{Bukti untuk tiap run}: overlay report atau CSV, \emph{atau} foto yang jelas dari angka di headset, ditambah screenshot di worst view.
+  \item \textbf{AI boleh membantu menjelaskan angka, tapi tidak boleh memberi angka.} Angka yang tidak berasal dari headset bukan data.
+  \item Build yang tidak jalan juga sebuah hasil: tulis error pertama, hal pertama yang dicoba, dan apa yang terukur atau tidak.
+  \item Tutup dengan satu limit: ``One thing our build still cannot do on the low end headset is \_\_.''
+\end{itemize}
+Group Assignment 4 (5\%): laporan performance budget dan cross-device test di minimal dua headset lab, salah satunya low end.
+
+\section{W13: tiga cue telinga}
+
+Demo ``Find it blind'' (pakai earphone, volume kecil): suara datang dari salah satu dari delapan arah.
+\begin{itemize}
+  \item \textbf{Mono}: suara sama di kedua telinga, jadi tidak ada arah yang bisa dicari.
+  \item \textbf{Pan}: kiri dan kanan jadi mudah, tapi \textbf{depan dan belakang terdengar sama}.
+  \item \textbf{HRTF}: menambahkan cue telinga. Hasilnya lebih baik, tapi depan dan belakang masih kadang tertukar.
+\end{itemize}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X l}
+\toprule
+Cue & Penjelasan & Membedakan \\
+\midrule
+Time difference & suara sampai ke telinga yang dekat lebih dulu, selisihnya $<$1 ms & kiri--kanan \\
+Level difference & kepala menghalangi frekuensi tinggi, jadi telinga yang jauh mendengar lebih pelan & kiri--kanan \\
+Outer ear & lipatan daun telinga mengubah warna suara sesuai arah datangnya & \textbf{depan--belakang, atas--bawah} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Suara di depan dan di belakang bisa punya time dan level difference yang sama. Karena itu yang membedakannya adalah \textbf{outer ear}.
+
+\subsection{HRTF dan menoleh}
+\istilah{HRTF} (head-related transfer function): satu pasang filter untuk tiap arah, yang mengubah suara biasa menjadi apa yang didengar tiap telinga. App memakai \textbf{satu generic HRTF untuk semua orang}. Bentuk telingamu berbeda, jadi filternya sedikit salah. Akibatnya depan dan belakang tertukar, dan kadang suara terasa ada di dalam kepala.
+
+Solusinya: \textbf{menoleh}. Kalau suara makin keras di telinga yang menjauhinya, berarti sumbernya di belakang. Headset men-track kepala, jadi di XR cara ini otomatis bekerja. Di laptop tidak.
+
+\section{Suara yang mudah dicari, dan distance cue}
+\begin{itemize}
+  \item \istilah{Broadband} (noise burst, klik, langkah kaki): banyak frekuensi, membawa semua cue, jadi \textbf{mudah dicari}.
+  \item \istilah{Pure tone} (bip satu frekuensi): cue-nya sedikit, jadi \textbf{susah dicari}.
+  \item \textbf{Distance cue}: suara jauh terdengar (1) lebih pelan, (2) lebih banyak \textbf{room echo} dibanding suara langsungnya, dan (3) frekuensi tinggi memudar. Pitch \emph{tidak} berubah.
+\end{itemize}
+
+\section{Setiap suara punya rumah}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X}
+\toprule
+Rumah & Perilaku & Contoh \\
+\midrule
+World-locked & tetap di sumbernya saat kamu menoleh & mesin yang berdengung dari mesinnya, pompa \\
+Head-locked & bergerak bersama kepala & klik menu, notifikasi \\
+Ambisonic background & medan suara utuh di sekitar pendengar, diputar sesuai kepala & hujan, kerumunan, lantai pabrik, video 360. \textbf{Bukan} untuk satu benda yang harus dicari \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Suara yang seharusnya ada di dunia tapi dibuat head-locked akan \textbf{merusak presence}.
+
+\textbf{Di stack-mu:}
+\begin{itemize}
+  \item WebXR: Web Audio \texttt{PannerNode} dengan \texttt{panningModel = "HRTF"}, atau A-Frame \texttt{sound} dengan \texttt{positional: true}.
+  \item Unity: Audio Source dengan \textbf{spatial blend 3D} plus spatializer (Meta XR Audio SDK di Quest). Spatial blend 2D tidak spatial.
+  \item Pico: PICO Spatial Audio Renderer.
+\end{itemize}
+
+\textbf{Sound Map} (empat suara): SOURCE (apa yang berbunyi), ANCHOR (world atau head), TRIGGER (apa yang memicunya), JOB (apa yang dipelajari user yang tidak bisa didapat dengan melihat). Minimal satu suara (diberi bintang) harus memberi tahu sesuatu di luar field of view. Suara kelima yang tidak memberi info baru dibuang.
+
+\section{Voice loop: hear, think, speak}
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+  \node[kotak] (h) {\textbf{Hear}\\speech to text};
+  \node[kotakbiru,fill=biru,text=white,right=of h] (t) {\textbf{Think}\\language model\\+ Character Card};
+  \node[kotak,right=of t] (s) {\textbf{Speak}\\text to speech};
+  \draw[panah] (h) -- (t); \draw[panah] (t) -- (s);
+  \node[label,below=2mm of t] {di standalone headset, minimal\\langkah ini jalan di cloud};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Turn budget}
+Dalam percakapan, orang mulai menjawab sekitar \textbf{200 ms} setelah lawan bicara berhenti (Stivers dkk. 2009). Voice loop lewat cloud butuh \textbf{beberapa detik}. Gap itu tidak bisa dihilangkan, tapi bisa diisi: karakter harus \textbf{langsung} menunjukkan bahwa ia mendengar, misalnya dengan anggukan, bunyi pendek, atau lampu ``thinking''. Idenya sama dengan W12: ada budget, dan user merasakan kalau budget itu terlewat.
+
+\subsection{Heard as}
+Speech recognition menulis kata yang ia kira ia dengar, lalu karakter menjawab \textbf{transcript-nya, bukan user-nya}. Contoh (fiktif): ``Drain tank three now?'' terdengar sebagai ``drink tank three now'', lalu Tirta menjawab soal air minum.
+
+Enam penyebab salah dengar: (1) istilah proyek yang tidak dikenal recogniser, (2) nama atau tempat dalam bahasa lain, (3) kata yang tertelan karena terlalu pelan atau cepat, (4) noise, (5) dua orang bicara bersamaan, (6) bahasa recogniser salah.
+
+\section{Voice Spec}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X}
+\toprule
+LISTEN & push to talk, wake word, atau always listening. Always listening berarti mic selalu menyala: apa yang keluar dari headset? \\
+WAIT & tunggu paling lama berapa, dan apa yang dilihat atau didengar user selama menunggu. \\
+VOICE & dari mulut karakter, \textbf{world-locked}, dengan \textbf{captions} (untuk ruangan bising, gangguan pendengaran, aksen). \\
+MISHEARD & aksi \textbf{mahal} harus dicek dulu (``Drain tank 3, is that right?''), aksi \textbf{murah} boleh langsung dicoba. \textbf{Never pretend it understood.} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Dua aturan kuliah: karakter boleh tetap dalam peran, tapi harus mengaku \textbf{bukan manusia} kalau ditanya dengan serius. Suara orang nyata hanya boleh dipakai dengan \textbf{written consent}.
+
+\textbf{Di stack-mu:} Unity di Quest memakai Meta Voice SDK (speech recognition, dictation, text to speech) lewat \textbf{Wit.ai} di cloud. Web Speech API jalan di Chrome desktop, tapi speech recognition-nya \textbf{tidak didukung di Quest Browser}, jadi build headset butuh cloud speech service. Apa pun pilihannya, suara user keluar dari headset, jadi sebutkan di provenance log dan catatan privasi.
+
+\section{Ringkas sebelum ujian}
+\begin{itemize}
+  \item 72/90/120 Hz $=$ 13,9/11,1/8,3 ms. Low end: Quest 2, Pico 4. Newer: Quest 3, Pico 4 Ultra.
+  \item FPS laptop $\ne$ budget headset. OVR Metrics Tool (install dulu), Pico Metrics Tool (lock CPU/GPU).
+  \item FPS rendah: GPU time di atas budget berarti GPU bound (kurangi pixel/asset). Di bawah budget berarti CPU bound (kurangi objek/draw call).
+  \item Budget terpenuhi hanya kalau \textbf{worst view} mempertahankan refresh rate.
+  \item Empat lever: asset, foveation (fixed, tidak ada eye tracking), resolution scale, refresh rate \emph{lebih rendah}. Satu per satu.
+  \item Cloud: server menggambar semua. Split: kerjanya dibagi. Biayanya latency.
+  \item Bukti: CSV, report, atau foto angka di headset. Angka dari AI atau editor laptop tidak sah.
+  \item Cue: time dan level difference untuk kiri--kanan, outer ear untuk depan--belakang. Generic HRTF membuat front--back tertukar, dan menoleh memperbaikinya.
+  \item Broadband mudah dicari. Jauh berarti lebih pelan, lebih banyak echo, dan treble hilang.
+  \item World-locked untuk benda, head-locked untuk UI, ambisonic untuk latar.
+  \item Hear $\to$ think $\to$ speak. 200 ms vs beberapa detik, jadi langsung tunjukkan bahwa ia mendengar. Aksi mahal dikonfirmasi dulu.
+\end{itemize}
+
+\newpage
+\section{Soal Kuis 5 dan pembahasan}
+{\small\color{abu} 41 peserta, rata-rata benar 65,1\%. Label merah = di bawah 75\% benar.}
+
+\input{soal/kuis5}
+\end{document}

@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage{gaya}
+\begin{document}
+\judul{Kuis 4}{Tracking, scan, dan generated asset}{materi W09--W11 · Where is the camera? · Two answers · Generate then fit}
+
+\begin{inti}
+Headset tahu posisimu karena kameranya terus menemukan \textbf{feature} yang sama di dunia. Scan dari foto HP memakai algoritma yang sama, hanya dijalankan terbalik, jadi \textbf{apa pun yang membuat tracker gagal juga membuat scan gagal}. Hasil scan (mesh atau splat) dan generated asset hampir selalu terlalu berat, jadi harus dipotong sampai muat di frame budget, lalu dicatat asal-usulnya.
+\end{inti}
+
+Urutan file ini: (1) camera $=$ pose $+$ lens, (2) isi tracker, (3) sensor IMU vs kamera, (4) six capture rules dan Capture Plan, (5) rendering dan frame budget, (6) mesh, NeRF, splat (W10), (7) generated asset (W11), (8) membuat asset muat. Kuis 4 rata-ratanya 72,7\%. Semua 25 soal ada di akhir.
+
+\section{Camera = pose + lens}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X}
+\toprule
+Pose & \emph{extrinsic}: posisi $x,y,z$ $+$ orientation yaw, pitch, roll $=$ \textbf{6 degrees of freedom (6DoF)}. 3DoF $=$ orientation saja. \\
+Lens & \emph{intrinsic}: focal length $+$ image centre. Keduanya menentukan field of view. \\
+\midrule
+Tracking & image $\to$ pose (``kalau aku melihat ini, aku harus ada di mana?'') \\
+Rendering & pose $\to$ image (kamera virtual menggambar scene) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Demo di kelas:} kamera headset ditutup tangan. Menoleh masih memutar view (\textbf{orientation kept}), tapi melangkah ke samping tidak berefek atau dunia ikut bergeser (\textbf{position lost}). Hal yang sama terjadi saat headset menghadap tembok putih polos dari jarak 30 cm, karena kameranya tidak melihat apa-apa.
+
+\section{Isi tracker: dari gambar ke pose}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+  \node[kotak] (a) {Camera\\image};
+  \node[kotak,right=of a] (b) {Features\\+ descriptor};
+  \node[kotak,right=of b] (c) {Matches};
+  \node[kotakbiru,right=of c,fill=biru,text=white] (d) {Matches that\\agree (RANSAC)};
+  \node[kotak,right=of d] (e) {Pose\\6 angka};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[panah] (\x) -- (\y);
+  \node[kotak,below=8mm of c] (m) {Map (SLAM)};
+  \draw[panah] (m) -- node[label,left]{loop closing} (b);
+  \node[kotak,below=8mm of e] (i) {IMU};
+  \draw[panah] (i) -- (e);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item \istilah{Feature}: patch kecil yang menonjol dari sekitarnya (sudut, titik, tepi huruf). Tracker \emph{tidak mengenali objek}, ia hanya melihat feature. Tiap feature disimpan dengan \istilah{descriptor} (kode pendek) supaya bisa dikenali di gambar berikutnya. Detector: SIFT, SURF, ORB (cukup cepat untuk HP).
+  \begin{itemize}
+    \item Kaya feature: kain bermotif, serat kayu, tulisan, kerikil, rak yang berantakan.
+    \item Miskin feature: tembok putih, kaca, cermin, permukaan glossy, layar hitam.
+    \item \textbf{Shiny lebih buruk daripada plain}: pantulan ikut bergerak saat kamu bergerak, jadi memberi feature palsu.
+  \end{itemize}
+  \item \istilah{Matching}: tiap feature di gambar A mencari descriptor paling mirip di gambar B. Banyak yang salah, karena dua patch kain yang sama bisa terlihat mirip.
+  \item \istilah{RANSAC} (Fischler \& Bolles 1981): coba banyak gerakan kamera secara acak, simpan gerakan yang \textbf{disetujui paling banyak match}, buang sisanya. Banyak match setuju $=$ strong link, sedikit $=$ weak link, hampir nol $=$ lost. (Contoh di halaman: 214 match, 189 setuju.)
+  \item \istilah{SLAM} (simultaneous localization and mapping): headset datang \emph{tanpa} map, lalu membangun map sambil mencari posisinya sendiri. Error kecil menumpuk saat menjelajah (\istilah{drift}), lalu dikoreksi lewat \istilah{loop closing}, yaitu saat tracker mengenali tempat yang pernah dilihat dan menarik seluruh map kembali ke bentuknya.
+  \item Benda yang bergerak (orang lewat, layar yang memutar video) memberi feature yang ``berbohong'' dan harus diabaikan.
+\end{enumerate}
+
+\section{Dua sensor, satu pose}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X}
+\toprule
+ & Inertial sensor (IMU) & Kamera \\
+\midrule
+Mengukur & kecepatan putar dan percepatan & feature di dunia \\
+Bagus untuk & \textbf{orientation}, sangat cepat ($<$1 ms) & \textbf{position} terhadap map \\
+Kelemahan & position drift dalam hitungan detik, karena percepatan dijumlahkan dua kali dan error-nya ikut terjumlah & butuh feature, cahaya, dan scene yang diam \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Headset menggabungkan (fuse) keduanya dan \textbf{memprediksi sedikit ke depan} supaya gambar sudah siap saat kepala sampai di posisi itu. Itu sebabnya saat kamera ditutup, orientation tetap jalan tapi position hilang.
+
+\section{Algoritma yang sama, dijalankan terbalik}
+
+Photogrammetry dan Gaussian splatting dimulai dengan langkah yang sama dengan tracker: cari feature di setiap foto, cocokkan, lalu cari di mana tiap foto diambil. Langkah ini disebut \istilah{structure from motion} (hasilnya pose $+$ sparse point cloud). Kalau langkah ini gagal, langkah berikutnya tidak bisa jalan. Foto yang tidak bisa ditentukan pose-nya dibuang, dan bagian objek yang hanya terlihat di foto itu jadi \textbf{hole}.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X}
+\toprule
+W09 & foto $\to$ pose (structure from motion) \\
+W10 & pose $\to$ asset: textured mesh (photogrammetry) atau Gaussian splat \\
+W11 & asset $\to$ muat di headset: potong, bersihkan, catat asal-usulnya \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Six capture rules dan Capture Plan}
+
+Setiap aturan adalah akibat langsung dari kebutuhan tracker, jadi kamu bisa menurunkannya sendiri saat tool gagal.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X l}
+\toprule
+Rule & Kenapa tracker butuh & Kalau gagal & Perbaiki di \\
+\midrule
+Texture & feature untuk ditemukan & sedikit feature, link putus & CONDITIONS \\
+Overlap & feature yang sama di foto berikutnya & link putus setelah langkah besar & PATH \\
+Parallax & depth butuh dua viewpoint & ``turned, not moved'' & PATH \\
+Stillness & benda bergerak berbohong & weak link, ghost di scan & SUBJECT \\
+Light & feature harus tampak sama dan tajam & foto blur, bayangan ikut terlukis & CONDITIONS \\
+Loop & loop closing menarik map kembali & foto terakhir tidak nyambung ke yang pertama & PATH, CHECK \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Aturan kuliah tambahan: \textbf{tidak boleh ada orang dan layar berisi data pribadi} di foto mana pun (UU PDP No.~27/2022).
+
+\subsection{Parallax: geser HP-nya, jangan hanya diputar}
+Tutup satu mata lalu mata yang lain sambil melihat jari: jari meloncat, tembok jauh hampir diam. Itulah \istilah{parallax}, sumber depth. Kalau kamu berdiri di satu titik lalu memutar HP, semua foto diambil dari tempat yang sama. Hasilnya menyambung seperti panorama (satu \istilah{homography}) tanpa depth, dan tool rekonstruksi menolak memulai dari pasangan seperti itu. Di Tracker's Eye ini muncul sebagai ``turned, not moved'' (homography menjelaskan $>$80\% match). Perbaikannya di PATH: ``walk around \_\_ at about \_\_ cm''.
+
+\subsection{Capture Plan: program yang dijalankan orang}
+``Take photos around the mug'' bukan rencana. Rencana yang baik bisa diikuti orang dari tim lain secara harfiah.
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X}
+\toprule
+Slot & Isinya & Kalau tidak ada \\
+\midrule
+SUBJECT & apa yang masuk foto dan apa yang tidak & clutter, orang, benda bergerak \\
+PATH & mulai di mana, bergerak bagaimana, seberapa jauh dan tinggi, seberapa sering, berhenti di mana & gap, berputar di tempat, loop terbuka \\
+CONDITIONS & cahaya, permukaan, cara memegang HP & blur, glare, sedikit feature \\
+CHECK & bagaimana Capturer tahu set-nya lengkap & foto blur yang tidak ketahuan \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Contoh: valve yang menempel di tembok tidak bisa dikelilingi penuh, jadi PATH berjalan setengah lingkaran lalu kembali lewat jalur yang sama ke tanda awal. Loop tetap tertutup.
+
+\subsection{Tracker's Eye: held, bent, broke}
+Tool ini menghubungkan tiap foto ke foto berikutnya langsung di HP, \textbf{tanpa upload}. Pilih 24--40 foto sesuai urutan. Strong link $\ge$60 match setuju, weak dari 25, broken di bawah 25 (atau di bawah 30\% median).
+\begin{itemize}
+  \item \textbf{Held}: tidak ada yang ditandai.
+  \item \textbf{Bent}: satu atau dua weak link, atau ada foto yang ditandai.
+  \item \textbf{Broke}: ada broken link, tiga weak link, kebanyakan berputar, atau loop terbuka.
+\end{itemize}
+Batasnya: Tracker's Eye hanya mengecek langkah pertama. Set yang held masih bisa gagal di tool sungguhan, tapi set yang broke hampir pasti gagal. Full capture sebelum W10: 60--150 foto.
+
+\section{Rendering dan frame budget}
+
+Rendering membalik arah: tiap frame, engine membaca pose kepala terbaru, menaruh \textbf{dua kamera virtual} di posisi mata (jaraknya sekitar 6 cm), lalu menggambar scene dua kali.
+
+\begin{center}
+\begin{tabular}{>{\bfseries\sffamily}l c c c}
+\toprule
+Refresh rate & 72 Hz & 90 Hz & 120 Hz \\
+Waktu per frame ($1000 \div$ Hz) & \textbf{13,9 ms} & \textbf{11,1 ms} & \textbf{8,3 ms} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Meta: app interaktif minimal \textbf{72 FPS}. Kalau frame belum siap, headset menampilkan frame lama lagi. Rasanya stutter, dan itu break-in-presence (W07).
+  \item \istilah{Motion to photon}: waktu dari kepala bergerak sampai cahaya sampai ke mata. Disarankan $<$\textbf{50 ms} (Doerner dkk.). Abrash: di atas sekitar \textbf{20 ms} terasa tidak nyata.
+  \item \istilah{Reprojection} (W03): headset memprediksi posisi kepala lalu menggeser gambar terakhir. Ini menutupi sebagian latency, tapi tidak bisa menolong scene yang terlalu berat.
+\end{itemize}
+
+\subsection{Apa yang mengisi budget}
+Empat hal: \textbf{triangles/splats}, \textbf{draw calls} (batch terpisah yang dikirim engine, tiap batch dengan material sendiri), \textbf{texture memory}, dan \textbf{overdraw} (pixel digambar lebih dari sekali; splat semi-transparan jadi overdraw-nya berat).
+
+\begin{center}
+\begin{tabular}{>{\bfseries\sffamily}l l l}
+\toprule
+Headset (busy scene, Unity, Meta) & Triangles & Draw calls \\
+\midrule
+Quest 2 (dan Pico 4*) & 750k -- 1M & 80 -- 200 \\
+Quest 3 (dan Pico 4 Ultra*) & 1,3M -- 1,8M & 200 -- 300 \\
+\bottomrule
+\end{tabular}
+
+{\small\color{abu} *Pico: working assumption karena chip-nya sekelas (XR2 Gen 1 / XR2 Gen 2), bukan angka Meta.}
+\end{center}
+Cara membuat muat (Hale \& Stanney, Doerner): \textbf{culling} (jangan gambar yang tidak terlihat), \textbf{levels of detail} (triangle lebih sedikit untuk benda jauh), dan data yang compact. ``The best triangle is the one you never send.''
+
+\textbf{Render Budget Line} (satu per tim): ``Our target is \_\_ at \_\_ Hz, so one frame has \_\_ ms. The whole scene may use about \_\_ triangles and \_\_ draw calls. We give our captured \_\_ at most \_\_ of that, because \_\_.'' Baris ini juga menjadi baris pertama asset provenance log (README Section 11).
+
+\section{W10: dua jawaban dari foto yang sama}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X}
+\toprule
+Photogrammetry & match banyak titik $\to$ \textbf{place} di 3D lewat parallax $\to$ \textbf{join} jadi triangle $\to$ \textbf{paint} dari foto. Hasilnya \textbf{mesh $+$ texture}, dan semua game engine paham. \\
+Radiance field & tidak menyimpan surface, tapi \textbf{berapa banyak cahaya yang keluar dari tiap tempat ke tiap arah}. \istilah{NeRF} (Mildenhall dkk. 2020) menyimpannya di neural network kecil. Untuk satu pixel, program bertanya ke network berkali-kali di sepanjang line of sight. Hasilnya shine dan edge yang halus, tapi lambat di-train dan lambat digambar, jadi \textbf{tidak bisa jalan di headset}. \\
+Gaussian splat & awan berisi \textbf{jutaan blob lembut}, masing-masing dengan position, size dan shape, opacity, dan colour yang berubah sesuai arah pandang. Mulai dari sparse point hasil pose step, di-tune sampai cocok dengan foto, lalu digambar cepat dengan \textbf{sort and blend} sehingga real time (Kerbl dkk. 2023). Harganya: overdraw berat, jutaan blob, file puluhan sampai ratusan MB. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X}
+\toprule
+ & Mesh & Splat \\
+\midrule
+Disimpan & triangles $+$ texture & soft blobs \\
+Bagus untuk & matte, solid, hard edge & shine, fuzz, soft edge \\
+Tidak bisa & shiny, thin, see-through & collision, relighting, exact edge \\
+Biaya budget & triangles, draw calls, texture & splat count, overdraw, file size \\
+Jalan di & engine apa pun & butuh splat renderer \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Mesh $=$ surface} (bisa ditabrak, diberi cahaya, diedit). \textbf{Splat $=$ appearance} (tangan bisa menembus, cahayanya adalah cahaya pada hari pemotretan). Keduanya bisa digabung: splat untuk dilihat dan mesh kasar untuk collision. \emph{Neither is better}, app-mu yang menentukan pertanyaannya.
+
+Photogrammetry lemah di \textbf{shiny, see-through, plain, thin}. Karena itu mug glossy lebih susah di-scan daripada kotak batik.
+
+\subsection{Keduanya menebak di luar foto}
+Scan hanya bisa dipercaya di \istilah{viewing region}, yaitu daerah yang dilihat foto-fotomu. Di luar itu tool menebak, dan hasilnya \textbf{hole, floater, smear, atau skin} (skin $=$ colour yang direntangkan ke tempat yang tidak pernah dilihat). Cek dengan masuk dari \textbf{empat look}: along your path, off your path, behind or under, very close. Setiap defect punya penyebab di Capture Plan: \textbf{change the slot, not the tool}.
+
+Scan dari foto juga \textbf{tidak punya ukuran nyata}. Ukur satu panjang asli objeknya supaya di W11 bisa dipasang dengan skala yang benar.
+
+\section{W11: generated asset}
+
+Ada benda yang tidak bisa difoto: alat yang belum ada, makhluk, mesin yang terlalu besar atau berbahaya untuk dikelilingi, atau benda milik orang lain. Untuk itu dipakai tool \istilah{text-to-3D} (dari prompt) atau \istilah{image-to-3D} (dari satu input image).
+
+\begin{itemize}
+  \item Cara kerja: banyak tool sekarang bekerja dua tahap, \textbf{shape dulu, lalu texture} (contoh: Hunyuan3D 2.0, Tencent, 2025). Ide awalnya \textbf{DreamFusion} (2022): bertanya berulang kali ke image model apakah tiap view yang di-render sudah terlihat benar. Kedua model belajar dari objek dan gambar milik orang lain, dan dari situlah semua tebakannya berasal.
+  \item Hasil mentahnya: \textbf{triangle terlalu padat} (tool tidak tahu budget-mu), \textbf{lighting terlukis di texture} (terlihat salah saat disinari dari arah lain), \textbf{tidak punya ukuran nyata}, bagian terpisah \textbf{menyatu}, dan teks kecil jadi noise.
+  \item Scan hanya menebak di tempat yang tidak difoto. Generated asset dilihat dari mana-mana pun tidak, jadi \textbf{menebak di semua sisi}. Contoh kotak batik: scan punya hole yang jujur di belakang, sedangkan generated box punya bagian belakang yang tampak yakin dengan pola yang tidak ada di aslinya. ``Which one is lying?'' Cek dengan empat look: front, back and sides, under and inside, close.
+\end{itemize}
+
+\subsection{Milik siapa?}
+\begin{enumerate}
+  \item \textbf{Licence dan credit}: banyak free plan memberi output CC BY 4.0. Boleh dipakai, tapi \textbf{wajib credit} tool-nya di app atau README.
+  \item \textbf{Sumber input}: input image harus foto atau gambar milikmu, atau yang licence-nya bisa ditunjukkan. Gambar itu di-upload ke perusahaan.
+  \item \textbf{Orang nyata}: wajah atau suara orang butuh \textbf{written consent}, meskipun fotonya ada di internet.
+  \item \textbf{Karakter atau brand orang lain}: bukan milikmu untuk di-generate.
+\end{enumerate}
+\istilah{Provenance row} (README Section 11), enam isi: \textbf{tool dan versi, exact prompt atau input image, tanggal dan akun, jumlah attempt, licence dan credit, hand edits}.
+
+\section{Membuat asset muat}
+
+Contoh Team X (fiktif): target Quest 3, sekitar 1,3 juta triangle untuk seluruh scene. Valve scan 620.000 triangle dengan share 130.000. pH meter generated 210.000 dengan share 65.000.
+
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+  \node[kotakbiru,fill=biru,text=white] (a) {Divide\\share $\div$ count};
+  \node[kotak,right=of a] (b) {Decide ratio\\sebelum buka tool};
+  \node[kotak,right=of b] (c) {Reduce};
+  \node[kotak,right=of c] (d) {Count\\again};
+  \node[kotak,right=of d] (e) {Silhouette\\4 looks};
+  \node[kotak,right=of e] (f) {Real size};
+  \node[kotak,right=of f] (g) {Tulis\\yang hilang};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[panah] (\x) -- (\y);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item \textbf{ratio $=$ share $\div$ count}. Valve: $130.000 \div 620.000 = 0{,}21$. Team X memilih 0,2, hasilnya sekitar 124.000 triangle, pas di dalam share. ``The fix starts with arithmetic, not with a button.''
+  \item ``A number you did not read after reducing is not evidence.'' Hitung lagi setelah reduce.
+\end{itemize}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}l X X}
+\toprule
+ & Decimate & Retopology \\
+\midrule
+Caranya & buang triangle dari surface yang sudah ada & bangun surface baru yang bersih di atas bentuk lama \\
+Kecepatan & cepat, hitungan detik (Blender: Decimate modifier dengan ratio) & lambat, manual atau tool otomatis \\
+Kekurangan / kelebihan & edge kasar, detail kecil hilang duluan & deform dan texture lebih bagus \\
+Cocok untuk & \textbf{scan statis} & \textbf{karakter yang bergerak}, ditekuk, atau diedit \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Setelah keduanya, cek \textbf{silhouette} (outline) dari empat look, karena outline yang pertama kali diperhatikan mata.
+
+\textbf{Biaya lain selain triangle:}
+\begin{itemize}
+  \item Texture: 4096$\times$4096 punya \textbf{4$\times$} pixel dibanding 2048$\times$2048. Sisi dibagi dua berarti pixel tinggal \textbf{seperempat}.
+  \item Banyak part: tiap part dengan material sendiri bisa menjadi draw call terpisah.
+  \item Splat: biayanya splat count, overdraw, dan file size. \textbf{Crop dulu}, lalu kurangi splat count sampai sesuai share.
+\end{itemize}
+Terakhir, set ukuran nyata dari panjang yang diukur (atau ukuran yang masuk akal untuk generated asset, sebutkan dasarnya), lalu tulis satu kalimat: ``We reduced \_\_ from \_\_ to \_\_ by \_\_. We lost \_\_.'' Contohnya ulir pipa, kilap chrome, atau label yang tidak terbaca lagi. ``Saying what you gave up is part of the work, not an apology.''
+
+\section{Group Assignment 3}
+Satu scene atau objek hasil capture HP \textbf{milik tim sendiri} dan satu \textbf{generated} asset. Keduanya harus jalan di target headset lab dalam budget. Untuk tiap asset: count sebelum dan sesudah fitting, frame rate terukur, screenshot dari dalam headset, dan provenance row (di \texttt{GA3.md} dan README Section 11).
+
+\section{Ringkas sebelum ujian}
+\begin{itemize}
+  \item Pose $=$ 6DoF (posisi $+$ orientation), lens $=$ focal length $+$ image centre. Tracking: image $\to$ pose. Rendering: pose $\to$ image.
+  \item Kamera ditutup: orientation tetap (IMU), position hilang (butuh kamera $+$ feature).
+  \item Feature $\to$ match $\to$ RANSAC (match yang setuju) $\to$ pose. SLAM membangun map, loop closing menghapus drift.
+  \item Glossy dan kaca paling buruk. Berputar di tempat tidak memberi parallax.
+  \item 6 rules: Texture, Overlap, Parallax, Stillness, Light, Loop. Slot: SUBJECT, PATH, CONDITIONS, CHECK.
+  \item 72/90/120 Hz $=$ 13,9 / 11,1 / 8,3 ms. Quest 2: 750k--1M tri, 80--200 draw call. Quest 3: 1,3--1,8M tri, 200--300.
+  \item Mesh $=$ surface (collision), splat $=$ appearance (shine). NeRF terlalu lambat untuk headset.
+  \item Scan menebak di luar viewing region; generated asset menebak di mana-mana.
+  \item CC BY 4.0 $=$ wajib credit. Provenance: tool, input, tanggal/akun, attempt, licence, hand edits.
+  \item ratio $=$ share $\div$ count. Decimate untuk statis, retopology untuk yang bergerak. Texture setengah sisi $=$ seperempat pixel.
+\end{itemize}
+
+\newpage
+\section{Soal Kuis 4 dan pembahasan}
+{\small\color{abu} 43 peserta, rata-rata benar 72,7\%. Label merah = di bawah 75\% benar.}
+
+\input{soal/kuis4}
+\end{document}

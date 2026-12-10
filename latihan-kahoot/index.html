@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Kuis</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--red:#e21b3c;--blue:#1368ce;--yellow:#d89e00;--green:#26890c;--purple:#46178f;--ok:#66bf39;--bad:#f35;}
+html,body{height:100%}
+body{font-family:Montserrat,system-ui,sans-serif;color:#fff;background:var(--purple);overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;border-radius:50%;background:rgba(255,255,255,.06);z-index:-1}
+body::before{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax}
+body::after{width:55vmax;height:55vmax;right:-20vmax;bottom:-25vmax}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.hide{display:none!important}
+.screen{min-height:100vh;display:flex;flex-direction:column;padding:16px;gap:14px;max-width:1200px;margin:auto}
+.btn{background:#fff;color:#333;font-weight:800;padding:12px 22px;border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.dark{background:rgba(0,0,0,.3);color:#fff;box-shadow:none}
+.btn.small{padding:8px 14px;font-size:14px}
+/* home */
+#home{justify-content:center;align-items:center;text-align:center}
+#home h1{font-size:clamp(32px,6vw,56px);font-weight:900}
+.card{background:#fff;color:#333;border-radius:10px;padding:22px;width:min(520px,100%);display:flex;flex-direction:column;gap:12px;text-align:left}
+.card label{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.card select{font:inherit;padding:10px;border-radius:6px;border:2px solid #ccc;width:100%}
+.card .go{background:#333;color:#fff;padding:14px;font-size:20px}
+.muted{opacity:.7;font-size:13px}
+/* game */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.pill{background:rgba(0,0,0,.3);padding:8px 14px;border-radius:30px;font-size:15px}
+.question{background:#fff;color:#222;border-radius:6px;padding:20px 24px;text-align:center;font-weight:800;font-size:clamp(20px,3.2vw,34px);line-height:1.25;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.mid{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:120px}
+.timer{width:86px;height:86px;border-radius:50%;background:var(--purple);border:5px solid #fff;display:grid;place-items:center;font-size:34px;font-weight:900;flex:none}
+.timer.low{animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08);background:#8e2de2}}
+.bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.bar>div{height:100%;background:#fff;transition:width .25s linear}
+.info{flex:1;text-align:center;font-weight:700;font-size:15px;opacity:.85}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:90px;border-radius:6px;text-align:left;font-weight:800;font-size:clamp(15px,2vw,22px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.2);position:relative;transition:opacity .2s,transform .1s}
+.ans:hover:not(:disabled){filter:brightness(1.08)}
+.ans:active:not(:disabled){transform:scale(.98)}
+.ans svg{width:34px;height:34px;flex:none;fill:#fff}
+.ans .key{position:absolute;right:10px;bottom:6px;font-size:12px;opacity:.6}
+.c0{background:var(--red)}.c1{background:var(--blue)}.c2{background:var(--yellow)}.c3{background:var(--green)}
+.ans.sel{outline:5px solid #fff;outline-offset:-5px}
+.ans.sel::after{content:"✓";position:absolute;right:14px;top:8px;font-size:26px}
+.ans.dim{opacity:.25}
+.ans.right::after{content:"✓";position:absolute;right:14px;top:8px;font-size:30px}
+.ans.wrong::after{content:"✗";position:absolute;right:14px;top:8px;font-size:30px}
+.ans:disabled{cursor:default}
+.submit{align-self:center}
+/* reveal */
+.reveal{display:flex;flex-direction:column;gap:12px}
+.reveal.hide{display:none}
+#game.rev .mid{display:none}
+#game.rev .answers .ans{min-height:56px}
+.verdict{text-align:center;padding:14px;border-radius:6px;font-size:28px;font-weight:900}
+.verdict.ok{background:var(--ok)}.verdict.bad{background:var(--bad)}.verdict.skip{background:#555}
+.verdict small{display:block;font-size:16px;font-weight:700;margin-top:4px}
+.explain{background:#fff;color:#222;border-radius:6px;padding:16px 20px;font-size:16px;line-height:1.5}
+.explain b{color:var(--purple)}
+.explain p+p{margin-top:8px}
+.explain .w{color:#a01530}
+/* pause + nav */
+.overlay{position:fixed;inset:0;background:rgba(20,0,50,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:5;padding:20px}
+.overlay h2{font-size:40px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;width:min(640px,100%);max-height:60vh;overflow:auto}
+.grid button{background:rgba(255,255,255,.15);padding:10px 0;border-radius:4px;font-weight:800}
+.grid .ok{background:var(--ok)}.grid .bad{background:var(--bad)}.grid .sk{background:#666}.grid .cur{outline:3px solid #fff}
+/* result */
+#result{align-items:center;text-align:center}
+.score{font-size:64px;font-weight:900}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.list{width:min(800px,100%);text-align:left;display:flex;flex-direction:column;gap:8px}
+.list div{background:#fff;color:#222;border-radius:6px;padding:10px 14px;font-size:14px}
+.list div b{color:var(--bad)}
+@media (max-width:640px){.answers{grid-template-columns:1fr}.ans{min-height:64px}.timer{width:64px;height:64px;font-size:26px}}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen">
+  <h1>Latihan Kuis</h1>
+  <div class="card">
+    <label for="pick">Pilih kuis</label>
+    <select id="pick"></select>
+    <label for="filter">Soal</label>
+    <select id="filter">
+      <option value="all">Semua</option>
+      <option value="kahoot">Soal Kahoot asli saja</option>
+      <option value="latihan">Soal latihan baru saja</option>
+      <option value="hard">Yang sering salah (&lt; 75% kelas)</option>
+    </select>
+    <label for="music">Musik</label>
+    <select id="music"></select>
+    <label><input type="checkbox" id="shuf" checked> Acak urutan soal</label>
+    <label><input type="checkbox" id="auto"> Lanjut otomatis setelah pembahasan (8 detik)</label>
+    <button class="btn go" id="start">Mulai</button>
+    <span class="muted">Atau buka file JSON sendiri: <input type="file" id="file" accept=".json" multiple></span>
+    <span class="muted">Keyboard: 1–4 jawab · Space pause · Enter lanjut · S skip · G daftar soal · M musik</span>
+  </div>
+</section>
+
+<section id="game" class="screen hide">
+  <div class="top">
+    <span class="pill" id="num"></span>
+    <span class="pill" id="pts">0</span>
+    <span style="display:flex;gap:6px">
+      <button class="btn dark small" id="muteBtn" title="Musik (M)">🔊</button>
+      <button class="btn dark small" id="navBtn" title="Daftar soal (G)">☰</button>
+      <button class="btn dark small" id="pauseBtn" title="Pause (Space)">❚❚</button>
+      <button class="btn dark small" id="skipBtn" title="Skip (S)">Skip ›</button>
+    </span>
+  </div>
+  <div class="question" id="q"></div>
+  <div class="bar"><div id="barIn"></div></div>
+  <div class="mid" id="mid">
+    <div class="timer" id="timer">30</div>
+    <div class="info" id="info"></div>
+    <button class="btn submit hide" id="submit">Submit</button>
+  </div>
+  <div class="answers" id="answers"></div>
+  <div id="reveal" class="reveal hide">
+    <div class="verdict" id="verdict"></div>
+    <div class="explain" id="explain"></div>
+    <button class="btn" id="next" style="align-self:flex-end">Lanjut ›</button>
+  </div>
+</section>
+
+<section id="result" class="screen hide">
+  <h1 style="font-size:40px;font-weight:900">Selesai!</h1>
+  <div class="score" id="final"></div>
+  <div class="stats" id="stats"></div>
+  <div class="stats">
+    <button class="btn" id="again">Ulangi semua</button>
+    <button class="btn" id="retryWrong">Ulangi yang salah</button>
+    <button class="btn dark" id="home2">Pilih kuis lain</button>
+  </div>
+  <div class="list" id="wrongList"></div>
+</section>
+
+<div class="overlay hide" id="pause">
+  <h2>Pause</h2>
+  <button class="btn" id="resume">Lanjut (Space)</button>
+  <button class="btn dark small" id="quit">Keluar ke menu</button>
+</div>
+<div class="overlay hide" id="nav">
+  <h2 style="font-size:26px">Pilih soal</h2>
+  <div class="grid" id="grid"></div>
+  <button class="btn" id="navClose">Tutup</button>
+</div>
+
+<script>
+const SHAPES=['<svg viewBox="0 0 32 32"><path d="M16 3 30 28H2z"/></svg>',
+  '<svg viewBox="0 0 32 32"><path d="M16 1 31 16 16 31 1 16z"/></svg>',
+  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/></svg>',
+  '<svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26"/></svg>'];
+const $=id=>document.getElementById(id);
+// Musik: tambah lagu dengan menaruh file di folder song/ lalu menambah namanya di sini. Lagu pertama = default.
+const SONGS=['KAHOOT IT (Vylet Trap Remix).mp3','Lobby Music (Original Soundtrack).mp3'];
+const bgm=new Audio();bgm.loop=true;bgm.volume=.5;
+SONGS.forEach(f=>$('music').append(new Option(f.replace(/\.mp3$/,''),f)));
+$('music').append(new Option('Tanpa musik',''));
+$('music').value=localStorage.getItem('music')??SONGS[0];
+let muted=false;
+function music(play){
+  const f=$('music').value;
+  if(!play||!f||muted)return bgm.pause();
+  const src='song/'+encodeURIComponent(f);
+  if(!bgm.src.endsWith(src))bgm.src=src;
+  bgm.play().catch(()=>{});
+}
+$('music').onchange=()=>localStorage.setItem('music',$('music').value);
+function toggleMute(){muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';music(!$('game').classList.contains('hide')&&$('pause').classList.contains('hide'))}
+$('muteBtn').onclick=toggleMute;
+const quizzes={};           // id -> quiz json
+let quiz, order, i, state, score, streak, results, timerId, tLeft, tTotal, picked, autoId;
+
+/* ---------- load ---------- */
+function addQuiz(q){
+  if(!q||!Array.isArray(q.questions)) return alert('Format JSON tidak valid');
+  quizzes[q.id]=q;
+  const o=$('pick').querySelector(`[value="${q.id}"]`)||$('pick').appendChild(new Option());
+  o.value=q.id; o.textContent=`${q.title} (${q.questions.length} soal)`;
+}
+fetch('soal/daftar.json').then(r=>r.json())
+  .then(list=>{list.forEach(f=>$('pick').append(new Option('memuat…',f.replace('.json',''))));return list})
+  .then(list=>Promise.all(list.map(f=>fetch('soal/'+f).then(r=>r.json()).then(addQuiz))))
+  .catch(()=>{$('pick').append(new Option('Buka lewat server, atau pilih file JSON di bawah',''))});
+$('file').onchange=e=>[...e.target.files].forEach(f=>f.text().then(t=>{addQuiz(JSON.parse(t));$('pick').value=JSON.parse(t).id}));
+
+/* ---------- flow ---------- */
+function show(id){for(const s of ['home','game','result'])$(s).classList.toggle('hide',s!==id);music(id==='game')}
+function start(list){
+  quiz=quizzes[$('pick').value]; if(!quiz) return;
+  const f=$('filter').value;
+  order=list||quiz.questions.filter(q=>f==='all'||(f==='hard'?q.classPct!=null&&q.classPct<75:q.origin===f));
+  if(!order.length) return alert('Tidak ada soal untuk pilihan ini');
+  if(!list&&$('shuf').checked) order=[...order].sort(()=>Math.random()-.5);
+  i=0;score=0;streak=0;results=order.map(()=>null);
+  show('game');load();
+}
+$('start').onclick=()=>start();
+
+function load(){
+  clearInterval(timerId);clearTimeout(autoId);
+  const q=order[i];state='answer';picked=new Set();
+  $('num').textContent=`${i+1} / ${order.length}`;
+  $('pts').textContent=score;
+  $('q').textContent=q.question;
+  $('reveal').classList.add('hide');$('game').classList.remove('rev');
+  $('timer').classList.remove('hide');
+  $('submit').classList.toggle('hide',q.type!=='multi');
+  $('info').textContent=q.type==='multi'?`Pilih ${q.answer.length} jawaban, lalu Submit`:q.points==='double'?'Double points!':'';
+  const box=$('answers');box.innerHTML='';
+  // True/False ala Kahoot: True = biru ◆, False = merah ▲
+  const colors=q.type==='truefalse'?[1,0]:[0,1,2,3];
+  q.options.forEach((t,k)=>{
+    const b=document.createElement('button');
+    b.className='ans c'+colors[k];
+    b.innerHTML=SHAPES[colors[k]]+'<span></span><span class="key">'+(k+1)+'</span>';
+    b.children[1].textContent=t;
+    b.onclick=()=>choose(k);
+    box.append(b);
+  });
+  tTotal=tLeft=q.time||quiz.timeLimit||30;tick();
+  timerId=setInterval(()=>{tLeft-=.25;tick();if(tLeft<=0)finish(null)},250);
+}
+function tick(){
+  $('timer').textContent=Math.ceil(Math.max(tLeft,0));
+  $('timer').classList.toggle('low',tLeft<=5);
+  $('barIn').style.width=Math.max(tLeft,0)/tTotal*100+'%';
+}
+function choose(k){
+  const q=order[i];
+  if(state!=='answer'||k>=q.options.length)return;
+  if(q.type!=='multi')return finish([k]);
+  picked.has(k)?picked.delete(k):picked.add(k);
+  $('answers').children[k].classList.toggle('sel');
+}
+$('submit').onclick=()=>state==='answer'&&picked.size&&finish([...picked]);
+
+function finish(ans){ // ans: array index, null = waktu habis, 'skip'
+  if(state!=='answer')return;
+  clearInterval(timerId);state='reveal';
+  const q=order[i];
+  const ok=Array.isArray(ans)&&ans.length===q.answer.length&&ans.every(a=>q.answer.includes(a));
+  let gain=0;
+  if(ok){
+    streak++;
+    // rumus Kahoot: 1000 × (1 − (waktu jawab ÷ batas waktu) ÷ 2), plus bonus streak maks 500
+    const base=Math.round(1000*(1-((tTotal-tLeft)/tTotal)/2));
+    gain=q.points==='none'?0:(q.points==='double'?2:1)*base+Math.min((streak-1)*100,500);
+  } else streak=0;
+  score+=gain;results[i]={ok,skip:ans==='skip',ans};
+  [...$('answers').children].forEach((b,k)=>{
+    b.disabled=true;
+    if(q.answer.includes(k))b.classList.add('right');
+    else{b.classList.add('dim');if(Array.isArray(ans)&&ans.includes(k))b.classList.add('wrong')}
+  });
+  const v=$('verdict');
+  v.className='verdict '+(ok?'ok':ans==='skip'?'skip':'bad');
+  v.innerHTML=(ok?'Benar':ans==='skip'?'Dilewati':ans===null?'Waktu habis':'Salah')+
+    `<small>${ok?'+'+gain+(streak>1?` · streak ${streak} 🔥`:''):'streak hilang'}</small>`;
+  const e=$('explain');e.innerHTML='';
+  const p=(lbl,txt,cls)=>{if(!txt)return;const el=document.createElement('p');if(cls)el.className=cls;el.innerHTML=`<b>${lbl}</b> `;el.append(txt);e.append(el)};
+  p('Jawaban:',q.answer.map(a=>q.options[a]).join(' + '));
+  p('Kenapa:',q.explanation);
+  p('Yang lain salah:',q.wrongWhy,'w');
+  if(q.classPct!=null)p('Kelas:',`${q.classPct}% menjawab benar saat Kahoot asli`);
+  $('reveal').classList.remove('hide');$('timer').classList.add('hide');$('submit').classList.add('hide');
+  $('game').classList.add('rev');$('pts').textContent=score;
+  if($('auto').checked)autoId=setTimeout(next,8000);
+}
+function next(){
+  clearTimeout(autoId);
+  const left=results.findIndex((r,k)=>k>i&&!r);
+  if(left>=0){i=left;return load()}
+  const any=results.findIndex(r=>!r);
+  if(any>=0){i=any;return load()}
+  end();
+}
+$('next').onclick=next;
+$('skipBtn').onclick=()=>state==='answer'?finish('skip'):next();
+
+/* ---------- pause & nav ---------- */
+function pause(on){
+  if(state!=='answer'&&on)return;
+  $('pause').classList.toggle('hide',!on);music(!on);
+  clearInterval(timerId);
+  if(!on&&state==='answer')timerId=setInterval(()=>{tLeft-=.25;tick();if(tLeft<=0)finish(null)},250);
+}
+$('pauseBtn').onclick=()=>pause(true);$('resume').onclick=()=>pause(false);
+$('quit').onclick=()=>{pause(false);clearInterval(timerId);state='';show('home')};
+function openNav(){
+  clearInterval(timerId);clearTimeout(autoId);
+  const g=$('grid');g.innerHTML='';
+  order.forEach((_,k)=>{const b=document.createElement('button');b.textContent=k+1;
+    const r=results[k];b.className=(r?r.ok?'ok':r.skip?'sk':'bad':'')+(k===i?' cur':'');
+    b.onclick=()=>{$('nav').classList.add('hide');i=k;results[k]=null;load()};g.append(b)});
+  $('nav').classList.remove('hide');
+}
+$('navBtn').onclick=openNav;
+$('navClose').onclick=()=>{$('nav').classList.add('hide');if(state==='answer')pause(false)};
+
+/* ---------- result ---------- */
+function end(){
+  show('result');state='';
+  const ok=results.filter(r=>r&&r.ok).length,sk=results.filter(r=>r&&r.skip).length;
+  $('final').textContent=score;
+  $('stats').innerHTML=`<span class="pill">Benar ${ok}/${order.length}</span><span class="pill">${Math.round(ok/order.length*100)}%</span><span class="pill">Skip ${sk}</span>`;
+  const wl=$('wrongList');wl.innerHTML='';
+  order.forEach((q,k)=>{if(results[k].ok)return;const d=document.createElement('div');
+    d.innerHTML='<b>✗</b> ';d.append(q.question+' → '+q.answer.map(a=>q.options[a]).join(' + '));wl.append(d)});
+  $('retryWrong').classList.toggle('hide',ok===order.length);
+}
+$('again').onclick=()=>start(order);
+$('retryWrong').onclick=()=>start(order.filter((_,k)=>!results[k].ok));
+$('home2').onclick=()=>show('home');
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown',e=>{
+  if($('game').classList.contains('hide')||e.target.tagName==='SELECT')return;
+  const paused=!$('pause').classList.contains('hide'),nav=!$('nav').classList.contains('hide');
+  if(e.key===' '){e.preventDefault();if(nav)return;paused?pause(false):pause(true)}
+  else if(paused||nav)return;
+  else if(e.key>='1'&&e.key<='4')choose(+e.key-1);
+  else if(e.key==='Enter'){state==='reveal'?next():order[i].type==='multi'&&$('submit').click()}
+  else if(e.key.toLowerCase()==='s')$('skipBtn').click();
+  else if(e.key.toLowerCase()==='g')openNav();
+  else if(e.key.toLowerCase()==='m')toggleMute();
+});
+</script>
+</body>
+</html>
